@@ -1,0 +1,312 @@
+/* ============================================================
+   game.telson.dev — 海图深色主题
+   在 base.css（原 telson.dev design system）之上覆盖配色，
+   并补充游戏中心首页专用组件。
+   ============================================================ */
+
+:root {
+  --bg: #081118;
+  --bg-soft: #0a1720;
+  --panel: #0c1a24;
+  --panel-2: #0f202c;
+  --line: rgba(226, 180, 95, 0.16);
+  --line-strong: rgba(226, 180, 95, 0.32);
+  --text: #cfe0ee;
+  --muted: #8fa6b8;
+  --dim: #67808f;
+  --cyan: #e2b45f;
+  --purple: #c9934a;
+  --green: #9fe6bc;
+  --amber: #e2b45f;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --maxw: 1120px;
+}
+
+::selection { background: rgba(226, 180, 95, 0.3); }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* 海面深色氛围：左上暖光 + 底部海青 */
+.bg-field {
+  background:
+    radial-gradient(760px 460px at 82% -10%, rgba(226, 180, 95, 0.14), transparent 70%),
+    radial-gradient(900px 520px at 8% 6%, rgba(46, 142, 150, 0.16), transparent 72%),
+    radial-gradient(800px 600px at 50% 110%, rgba(30, 90, 110, 0.2), transparent 70%),
+    var(--bg);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(226, 180, 95, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 180, 95, 0.055) 1px, transparent 1px);
+}
+
+/* 导航：压暗 + 金色当前项 */
+.nav {
+  background: rgba(8, 17, 24, 0.72);
+  border-bottom-color: var(--line);
+}
+
+.nav.is-stuck {
+  background: rgba(8, 17, 24, 0.94);
+  border-bottom-color: var(--line-strong);
+}
+
+.nav__link:hover { color: var(--cyan); background: rgba(226, 180, 95, 0.08); }
+
+.nav__link[aria-current="page"] {
+  color: var(--cyan);
+  background: rgba(226, 180, 95, 0.1);
+  border-color: rgba(226, 180, 95, 0.35);
+}
+
+.nav__link--cta {
+  color: #1c1405 !important;
+  background: var(--cyan);
+}
+
+.nav__link--cta:hover {
+  background: linear-gradient(120deg, #f0c97a, var(--cyan));
+  color: #1c1405;
+}
+
+.nav-new {
+  background: rgba(226, 180, 95, 0.18);
+  color: var(--cyan);
+  border-color: rgba(226, 180, 95, 0.4);
+}
+
+.brand { color: var(--text); }
+.brand span { color: var(--cyan); }
+
+/* 按钮 */
+.btn--primary {
+  background: linear-gradient(120deg, #efc574, var(--cyan));
+  color: #1c1405;
+  box-shadow: 0 14px 34px -16px rgba(226, 180, 95, 0.75);
+}
+
+.btn--primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  border-color: rgba(226, 180, 95, 0.4);
+  color: var(--text);
+  background: rgba(226, 180, 95, 0.06);
+}
+
+.btn--ghost:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(226, 180, 95, 0.12);
+}
+
+/* 卡片：描金细边 + 深海底 */
+.card {
+  border-color: var(--line);
+  background:
+    linear-gradient(180deg, rgba(226, 180, 95, 0.045), rgba(255, 255, 255, 0.008));
+}
+
+.card:hover {
+  border-color: rgba(226, 180, 95, 0.42);
+  background:
+    linear-gradient(180deg, rgba(226, 180, 95, 0.07), rgba(255, 255, 255, 0.01));
+}
+
+.eyebrow { color: var(--cyan); }
+.eyebrow::before { background: linear-gradient(90deg, transparent, var(--cyan)); }
+
+.contact-band {
+  border-color: var(--line-strong);
+  background:
+    radial-gradient(600px 300px at 85% 0%, rgba(226, 180, 95, 0.14), transparent 70%),
+    radial-gradient(500px 300px at 5% 100%, rgba(46, 142, 150, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(15, 32, 44, 0.92), rgba(8, 13, 22, 0.94));
+}
+
+.gallery figure { background: #071018; }
+.spec { background: #081420; }
+
+/* ============================================================
+   游戏中心首页
+   ============================================================ */
+
+.game-hero {
+  padding: clamp(64px, 10vw, 140px) 0 clamp(36px, 5vw, 64px);
+}
+
+.game-hero h1 {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 20px 0 22px;
+}
+
+.game-hero__grad {
+  background: linear-gradient(100deg, #e2b45f 0%, #f3d38f 35%, #58c7b4 70%, #e2b45f 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: game-pan 11s linear infinite;
+}
+
+@keyframes game-pan {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.game-hero .lead { max-width: 620px; }
+
+.game-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.game-hero__meta b { color: var(--cyan); font-weight: 600; }
+
+/* 游戏列表 */
+.games-list { display: grid; gap: 24px; }
+
+.game-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(15, 30, 40, 0.92), rgba(8, 15, 22, 0.94));
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.game-card:hover {
+  border-color: rgba(226, 180, 95, 0.55);
+  transform: translateY(-2px);
+}
+
+.game-card__media {
+  position: relative;
+  min-height: 260px;
+  background: #060e14;
+  overflow: hidden;
+}
+
+.game-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.game-card:hover .game-card__media img { transform: scale(1.03); }
+
+.game-card__badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 17, 24, 0.82);
+  border: 1px solid rgba(226, 180, 95, 0.4);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+
+.game-card__body {
+  padding: clamp(22px, 3vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.game-card__no {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.14em;
+}
+
+.game-card__body h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+  margin: 10px 0 4px;
+}
+
+.game-card__sub {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.game-card__body p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.game-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0 22px;
+}
+
+.game-card__tags span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(226, 180, 95, 0.06);
+}
+
+/* 筹备中的占位卡 */
+.game-card--soon {
+  grid-template-columns: 1fr;
+  border-style: dashed;
+  border-color: var(--line);
+  background: rgba(10, 20, 28, 0.55);
+  text-align: center;
+  padding: clamp(28px, 4vw, 46px);
+}
+
+.game-card--soon:hover { transform: none; border-color: var(--line); }
+
+.game-card--soon .game-card__no { color: var(--cyan); }
+.game-card--soon h3 { font-size: 20px; margin: 10px 0 8px; }
+.game-card--soon p { color: var(--muted); font-size: 14px; }
+
+/* 用 main.js 的语言切换时，中文/英文切换按钮沿用原样式 */
+.lang-toggle button {
+  color: var(--muted);
+}
+
+.lang-toggle button[aria-pressed="true"] {
+  color: #1c1405;
+  background: var(--cyan);
+}
+
+@media (max-width: 860px) {
+  .game-card { grid-template-columns: minmax(0, 1fr); }
+  .game-card__media { min-height: 0; aspect-ratio: 16 / 9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-hero__grad { animation: none; }
+  .game-card, .game-card__media img { transition: none; }
+}

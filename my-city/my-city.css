@@ -1,0 +1,54 @@
+/* 我的城市介绍页：海图深色主题下的细节补充（共享配色在 site.css） */
+
+.page-hero {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.page-hero h1 em {
+  font-style: normal;
+  white-space: nowrap;
+  background-image: linear-gradient(100deg, #e2b45f 0%, #f3d38f 35%, #58c7b4 70%, #e2b45f 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: game-pan 11s linear infinite;
+}
+
+.page-hero .lead strong { color: var(--cyan); font-weight: 600; }
+
+/* 账号表单：深色底、描金细边 */
+.field input {
+  background: rgba(8, 17, 24, 0.72);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  border-radius: 6px;
+}
+
+.field input::placeholder { color: var(--dim); }
+
+.field input:focus {
+  border-color: var(--cyan);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(226, 180, 95, 0.16);
+}
+
+.auth-msg--err { color: #f0a1a1; }
+.auth-msg--ok { color: #9fe6bc; }
+
+.linkbtn { color: var(--cyan); border-bottom-color: var(--line-strong); }
+.linkbtn:hover { border-bottom-color: var(--cyan); }
+
+.save-row { border-bottom: 1px solid var(--line); }
+.save-slot { color: var(--text); }
+.save-size { color: var(--dim); }
+.save-go { color: var(--cyan); }
+.save-go:hover { text-decoration: underline; }
+
+.gallery figcaption { color: var(--dim); }
+.gallery img { background: #060e14; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero h1 em { animation: none; }
+}

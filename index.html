@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>game.telson.dev — telson 的网页小游戏</title>
+<meta name="description" content="telson 做的网页小游戏集合：无框架、无下载、打开即玩。目前有《我的城市》——一座由地图种子决定的海岛城市经营游戏。">
+<meta name="author" content="telson">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="game.telson.dev">
+<meta property="og:title" content="game.telson.dev — telson 的网页小游戏">
+<meta property="og:description" content="海中央的一座小岛，大小和形状由种子决定。开荒、修路、直接选建筑、填海造陆。">
+<meta property="og:image" content="https://game.telson.dev/assets/img/my-city.jpg">
+<meta property="og:url" content="https://game.telson.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081118">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://game.telson.dev/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"game.telson.dev","url":"https://game.telson.dev/","description":"telson 的网页小游戏集合","author":{"@type":"Person","name":"telson","url":"https://telson.dev/"}}</script>
+<link rel="stylesheet" href="assets/css/base.css?v=20261219a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261219a">
+</head>
+<body data-title-zh="game.telson.dev — telson 的网页小游戏" data-title-tw="game.telson.dev — telson 的網頁小遊戲" data-title-en="game.telson.dev — small web games by telson">
+
+<div class="bg-field"></div>
+<div class="bg-grid"></div>
+<canvas class="grid-canvas" aria-hidden="true"></canvas>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="./">
+      <img src="assets/img/mark.svg" alt="telson">
+      telson<span>.games</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav__links" id="nav-links" aria-label="主导航">
+      <a class="nav__link" href="./" aria-current="page" data-zh="首页" data-zh-tw="首頁" data-en="Home">首页</a>
+      <a class="nav__link" href="my-city/" data-zh="我的城市" data-zh-tw="我的城市" data-en="My City">我的城市 <span class="nav-new" data-zh="新" data-zh-tw="新" data-en="NEW">NEW</span></a>
+      <div class="lang-toggle" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-lang="zh-TW" aria-pressed="false">繁</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="nav__link nav__link--cta" href="https://telson.dev/" data-zh="telson.dev 主站 ↗" data-zh-tw="telson.dev 主站 ↗" data-en="telson.dev ↗">telson.dev 主站 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ hero ============ -->
+  <section class="game-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-zh="TELSON 的游戏小站" data-zh-tw="TELSON 的遊戲小站" data-en="TELSON'S LITTLE GAME STUDIO">TELSON 的游戏小站</p>
+      <h1 class="reveal" data-zh="把想法做成<br><span class=&quot;game-hero__grad&quot;>能玩的东西</span>。" data-zh-tw="把想法做成<br><span class=&quot;game-hero__grad&quot;>能玩的東西</span>。" data-en="Turning ideas into<br><span class=&quot;game-hero__grad&quot;>things you can play</span>.">把想法做成<br><span class="game-hero__grad">能玩的东西</span>。</h1>
+      <p class="lead reveal" data-zh="这里放着 telson 做的网页小游戏：无框架、无下载、打开即玩。目前是一座岛，以后还会有更多。" data-zh-tw="這裡放著 telson 做的網頁小遊戲：無框架、無下載、打開即玩。目前是一座島，以後還會有更多。" data-en="Small browser games by telson — no frameworks, no downloads, just open and play. One island so far, with more to come.">这里放着 telson 做的网页小游戏：无框架、无下载、打开即玩。目前是一座岛，以后还会有更多。</p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn btn--primary" href="my-city/" data-zh="开始玩《我的城市》 →" data-zh-tw="開始玩《我的城市》 →" data-en="Play My City →">开始玩《我的城市》 →</a>
+        <a class="btn btn--ghost" href="https://telson.dev/" target="_blank" rel="noopener" data-zh="访问 telson.dev ↗" data-zh-tw="造訪 telson.dev ↗" data-en="Visit telson.dev ↗">访问 telson.dev ↗</a>
+      </div>
+      <div class="game-hero__meta">
+        <span><b>0</b> <span data-zh="个框架" data-zh-tw="個框架" data-en="frameworks">个框架</span></span>
+        <span><b>0</b> <span data-zh="次构建" data-zh-tw="次建置" data-en="build steps">次构建</span></span>
+        <span><b>1</b> <span data-zh="座岛，更多在路上" data-zh-tw="座島，更多在路上" data-en="island, more on the way">座岛，更多在路上</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 游戏列表 ============ -->
+  <section class="section section--tight" id="games">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-zh="01 · 现在能玩的" data-zh-tw="01 · 現在能玩的" data-en="01 · PLAYABLE NOW">01 · 现在能玩的</p>
+        <h2 data-zh="游戏列表" data-zh-tw="遊戲列表" data-en="Games">游戏列表</h2>
+      </div>
+
+      <div class="games-list">
+        <article class="game-card reveal">
+          <a class="game-card__media" href="my-city/" aria-label="进入《我的城市》">
+            <img src="assets/img/my-city.jpg" alt="我的城市：发展中的海岛城市，白天画面" loading="lazy" width="1600" height="900">
+            <span class="game-card__badge" data-zh="城市经营 · 网页小游戏" data-zh-tw="城市經營 · 網頁小遊戲" data-en="City builder · browser game">城市经营 · 网页小游戏</span>
+          </a>
+          <div class="game-card__body">
+            <p class="game-card__no">NO. 01</p>
+            <h2 data-zh="我的城市" data-zh-tw="我的城市" data-en="My City">我的城市</h2>
+            <p class="game-card__sub">MY CITY · 2026</p>
+            <p data-zh="海中央的一座小岛，大小和形状由地图种子决定。开荒、修路、直接选建筑盖楼、通水通电；地不够，就填海造陆。" data-zh-tw="海中央的一座小島，大小和形狀由地圖種子決定。開荒、修路、直接選建築蓋樓、通水通電；地不夠，就填海造陸。" data-en="A small island in the middle of the sea, its size and shape decided by a map seed. Clear land, build roads, pick buildings directly, wire up water and power — and reclaim land when you run out of room.">海中央的一座小岛，大小和形状由地图种子决定。开荒、修路、直接选建筑盖楼、通水通电；地不够，就填海造陆。</p>
+            <div class="game-card__tags">
+              <span>2.5D 等距</span>
+              <span data-zh="昼夜变化" data-zh-tw="晝夜變化" data-en="Day &amp; night">昼夜变化</span>
+              <span data-zh="经营 + 沙盒" data-zh-tw="經營 + 沙盒" data-en="Manage + sandbox">经营 + 沙盒</span>
+              <span data-zh="云端存档" data-zh-tw="雲端存檔" data-en="Cloud saves">云端存档</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="my-city/" data-zh="进入游戏 →" data-zh-tw="進入遊戲 →" data-en="Play now →">进入游戏 →</a>
+              <a class="btn btn--ghost" href="my-city/#account" data-zh="登录 / 云存档" data-zh-tw="登入 / 雲端存檔" data-en="Sign in / cloud saves">登录 / 云存档</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="game-card game-card--soon reveal">
+          <p class="game-card__no">NO. 02</p>
+          <h3 data-zh="下一款游戏 · 筹备中" data-zh-tw="下一款遊戲 · 籌備中" data-en="Next game · in the making">下一款游戏 · 筹备中</h3>
+          <p data-zh="新游戏做好后会在这一页多出一张卡片。" data-zh-tw="新遊戲做好後會在這一頁多出一張卡片。" data-en="When the next one is ready, it gets a card right here.">新游戏做好后会在这一页多出一张卡片。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>© <span data-year>2026</span> game.telson.dev · <span data-zh="手写静态站，无框架无依赖" data-zh-tw="手寫靜態站，無框架無依賴" data-en="Hand-written static site, no frameworks">手写静态站，无框架无依赖</span></span>
+    <span>
+      <a href="./" data-zh="首页" data-zh-tw="首頁" data-en="Home">首页</a> ·
+      <a href="my-city/" data-zh="我的城市" data-zh-tw="我的城市" data-en="My City">我的城市</a> ·
+      <a href="https://telson.dev/" target="_blank" rel="noopener">telson.dev</a> ·
+      <a href="https://github.com/telson-dev" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261219a" defer></script>
+</body>
+</html>
