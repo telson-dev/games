@@ -1,54 +1,201 @@
-/* 我的城市介绍页：海图深色主题下的细节补充（共享配色在 site.css） */
+/* 我的城市介绍页：海图纸卡风格（与游戏内界面同源）
+   外层由 site.css 的 .mycity-page main 提供纸卡底，这里补内部组件细节。 */
 
-.page-hero {
+.mycity-page main {
+  max-width: 1120px;
+  margin: 30px auto 0;
+  padding: 0 0 8px;
+  overflow: hidden;
+}
+
+.mycity-page .page-hero {
+  padding: clamp(34px, 5vw, 58px) clamp(18px, 4vw, 46px) clamp(24px, 3vw, 36px);
+  padding-right: clamp(96px, 10vw, 130px);
   border-bottom: 1px solid var(--line-strong);
 }
 
-.page-hero h1 em {
+.mycity-page .page-hero h1 {
+  position: relative;
+  margin: 16px 0 22px;
+  padding-bottom: 12px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(38px, 6vw, 60px);
+  line-height: 1.1;
+  letter-spacing: 6px;
+  color: var(--ink);
+}
+
+.mycity-page .page-hero h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  background: var(--brass);
+}
+
+.mycity-page .page-hero h1 em {
   font-style: normal;
-  white-space: nowrap;
-  background-image: linear-gradient(100deg, #e2b45f 0%, #f3d38f 35%, #58c7b4 70%, #e2b45f 100%);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: game-pan 11s linear infinite;
+  color: var(--brass);
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: var(--brass);
+  animation: none;
 }
 
-.page-hero .lead strong { color: var(--cyan); font-weight: 600; }
+.mycity-page .page-hero .lead {
+  max-width: 660px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.85;
+}
 
-/* 账号表单：深色底、描金细边 */
-.field input {
-  background: rgba(8, 17, 24, 0.72);
+.mycity-page .page-hero .lead strong { color: var(--gold-dim); font-weight: 700; }
+
+.mycity-page .page-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(30, 44, 42, 0.35);
+  background: rgba(255, 255, 255, 0.32);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--gold-dim);
+}
+
+.mycity-page .dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: none;
+}
+
+.mycity-page .section {
+  padding: clamp(26px, 3.6vw, 42px) clamp(18px, 4vw, 46px) 0;
+}
+
+.mycity-page .section:last-of-type { padding-bottom: clamp(26px, 3.6vw, 40px); }
+
+.mycity-page .section-head { max-width: 720px; margin-bottom: clamp(18px, 2.6vw, 28px); }
+
+.mycity-page .section-head h2,
+.mycity-page .section h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 10px 0 12px;
+  color: var(--ink);
+}
+
+.mycity-page .section-head .lead,
+.mycity-page .section .lead { color: var(--ink-2); font-size: 14.5px; line-height: 1.85; }
+
+.mycity-page .card {
+  border-radius: 2px;
   border: 1px solid var(--line-strong);
-  color: var(--text);
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 3px 3px 0 rgba(7, 24, 29, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.field input::placeholder { color: var(--dim); }
+.mycity-page .card:hover {
+  border-color: var(--brass);
+  box-shadow: 3px 3px 0 rgba(7, 24, 29, 0.16);
+  background: rgba(255, 255, 255, 0.38);
+  transform: none;
+}
+
+.mycity-page .card h3 {
+  font-family: var(--serif);
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.mycity-page .card p { color: var(--ink-2); }
+
+.mycity-page .ticks li { color: var(--ink-2); font-size: 14px; }
+.mycity-page .ticks li::before { border-color: var(--brass); }
+.mycity-page .ticks strong { color: var(--ink); }
+
+.mycity-page .gallery figure {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: #fffdf8;
+  padding: 6px;
+  box-shadow: 3px 3px 0 rgba(7, 24, 29, 0.1);
+}
+
+.mycity-page .gallery img { border: 1px solid var(--line); }
+
+.mycity-page .gallery figcaption {
+  padding: 8px 4px 2px;
+  border-top: none;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.mycity-page .contact-band {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 40%),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(30, 44, 42, 0.045) 23px 24px),
+    var(--paper2);
+  box-shadow: 3px 3px 0 rgba(7, 24, 29, 0.12);
+}
+
+.mycity-page .contact-band h2 { font-family: var(--serif); letter-spacing: 3px; }
+.mycity-page .contact-band .lead { color: var(--ink-2); }
+
+/* 账号表单 */
+.field > span { color: var(--ink-3); font-size: 12px; letter-spacing: 0.04em; }
+
+.field input {
+  background: #fbf7ec;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--ink);
+}
+
+.field input::placeholder { color: #9a9484; }
 
 .field input:focus {
-  border-color: var(--cyan);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(226, 180, 95, 0.16);
+  border-color: var(--brass);
+  box-shadow: 0 0 0 2px rgba(167, 122, 46, 0.18);
 }
 
-.auth-msg--err { color: #f0a1a1; }
-.auth-msg--ok { color: #9fe6bc; }
+.auth-msg { color: var(--ink-3); }
+.auth-msg--ok { color: var(--green); }
+.auth-msg--err { color: var(--seal); }
+.auth-user { color: var(--ink-2); }
+.auth-user strong { color: var(--ink); }
 
-.linkbtn { color: var(--cyan); border-bottom-color: var(--line-strong); }
-.linkbtn:hover { border-bottom-color: var(--cyan); }
+.linkbtn {
+  color: var(--gold-dim);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.linkbtn:hover { border-bottom-color: var(--brass); }
 
 .save-row { border-bottom: 1px solid var(--line); }
-.save-slot { color: var(--text); }
-.save-size { color: var(--dim); }
-.save-go { color: var(--cyan); }
+.save-slot { color: var(--ink); }
+.save-size { color: var(--ink-3); }
+.save-go { color: var(--gold-dim); }
 .save-go:hover { text-decoration: underline; }
 
-.gallery figcaption { color: var(--dim); }
-.gallery img { background: #060e14; }
-
-@media (prefers-reduced-motion: reduce) {
-  .page-hero h1 em { animation: none; }
+@media (max-width: 860px) {
+  .mycity-page main { margin: 14px 10px 0; }
+  .mycity-page .page-hero { padding-right: 18px; }
+  .mycity-page .page-hero h1 { letter-spacing: 4px; }
+  .mycity-page .section { padding-left: 16px; padding-right: 16px; }
 }

@@ -1,205 +1,345 @@
 /* ============================================================
-   game.telson.dev — 海图深色主题
-   在 base.css（原 telson.dev design system）之上覆盖配色，
-   并补充游戏中心首页专用组件。
+   game.telson.dev — 海图 / 港务规划桌风格（与《我的城市》游戏界面同源）
+   暖深棕海底 + 米白海图纸卡 + 墨线 + 黄铜 + 红色印章
+   在 base.css 之上覆盖。
    ============================================================ */
 
 :root {
-  --bg: #081118;
-  --bg-soft: #0a1720;
-  --panel: #0c1a24;
-  --panel-2: #0f202c;
-  --line: rgba(226, 180, 95, 0.16);
-  --line-strong: rgba(226, 180, 95, 0.32);
-  --text: #cfe0ee;
-  --muted: #8fa6b8;
-  --dim: #67808f;
-  --cyan: #e2b45f;
-  --purple: #c9934a;
-  --green: #9fe6bc;
-  --amber: #e2b45f;
-  --radius: 14px;
-  --radius-sm: 10px;
+  /* 海与墨（取自游戏 css/style.css） */
+  --sea-deep: #201a14;
+  --ink: #1e2c2a;
+  --ink-2: #43514c;
+  --ink-3: #6c766e;
+  /* 海图纸 */
+  --paper: #e8e2d1;
+  --paper2: #f0ebdd;
+  --paper3: #dcd4c0;
+  --line: rgba(30, 44, 42, 0.24);
+  --line-strong: rgba(30, 44, 42, 0.42);
+  /* 黄铜与印章 */
+  --gold: #a77a2e;
+  --gold-dim: #7d571f;
+  --brass: #a77a2e;
+  --brass-2: #c99d4c;
+  --seal: #9d3428;
+  /* 状态 */
+  --green: #2f6b4c;
+  --red: #9d3428;
+  --amber: #96671c;
+  /* base.css 变量别名 */
+  --bg: #2a221a;
+  --bg-soft: #3c3226;
+  --panel: var(--paper);
+  --panel-2: var(--paper2);
+  --text: var(--ink);
+  --muted: var(--ink-3);
+  --dim: #8a8676;
+  --cyan: var(--brass);
+  --purple: var(--brass-2);
+  --radius: 2px;
+  --radius-sm: 2px;
   --maxw: 1120px;
+  --serif: "STKaiti", "KaiTi", "Songti SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+  --font: var(--sans);
 }
 
-::selection { background: rgba(226, 180, 95, 0.3); }
+::selection { background: rgba(167, 122, 46, 0.32); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
-:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
+/* ---------- 暖深棕海底 + 海图网格 + 罗盘 ---------- */
+body {
+  position: relative;
+  min-height: 100vh;
+  background: var(--sea-deep);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
 }
 
-/* 海面深色氛围：左上暖光 + 底部海青 */
-.bg-field {
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
   background:
-    radial-gradient(760px 460px at 82% -10%, rgba(226, 180, 95, 0.14), transparent 70%),
-    radial-gradient(900px 520px at 8% 6%, rgba(46, 142, 150, 0.16), transparent 72%),
-    radial-gradient(800px 600px at 50% 110%, rgba(30, 90, 110, 0.2), transparent 70%),
-    var(--bg);
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(232, 226, 209, 0.05) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(232, 226, 209, 0.05) 47px 48px),
+    radial-gradient(1100px 720px at 50% 40%, rgba(201, 171, 110, 0.14), transparent 65%),
+    radial-gradient(800px 500px at 8% 8%, rgba(232, 226, 209, 0.06), transparent 60%),
+    linear-gradient(180deg, #2a221a, #3c3226 58%, #2d251c);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(226, 180, 95, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 180, 95, 0.055) 1px, transparent 1px);
+body::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  width: min(88vw, 900px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 170, 110, 0.14);
+  background:
+    repeating-conic-gradient(from 0deg, rgba(200, 170, 110, 0.09) 0deg 1deg, transparent 1deg 11.25deg),
+    repeating-radial-gradient(circle, transparent 0 78px, rgba(200, 170, 110, 0.09) 78px 79px);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 30%, transparent 72%);
 }
 
-/* 导航：压暗 + 金色当前项 */
+.bg-field, .bg-grid, .grid-canvas { display: none !important; }
+
+/* ---------- 导航：一条纸签 ---------- */
 .nav {
-  background: rgba(8, 17, 24, 0.72);
-  border-bottom-color: var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 40%),
+    var(--paper);
+  border-bottom: 1px solid rgba(30, 44, 42, 0.5);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+  backdrop-filter: none;
 }
 
 .nav.is-stuck {
-  background: rgba(8, 17, 24, 0.94);
-  border-bottom-color: var(--line-strong);
+  background: var(--paper2);
+  border-bottom-color: rgba(30, 44, 42, 0.6);
 }
 
-.nav__link:hover { color: var(--cyan); background: rgba(226, 180, 95, 0.08); }
+.brand {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(30, 44, 42, 0.45);
+  background: #f7f2e6;
+  padding: 1px;
+}
+
+.brand span { color: var(--gold); }
+
+.nav__link {
+  color: var(--ink-2);
+  border-radius: 2px;
+  font-size: 13.5px;
+}
+
+.nav__link:hover { color: var(--ink); background: rgba(167, 122, 46, 0.12); }
 
 .nav__link[aria-current="page"] {
-  color: var(--cyan);
-  background: rgba(226, 180, 95, 0.1);
-  border-color: rgba(226, 180, 95, 0.35);
+  color: var(--ink);
+  background: rgba(167, 122, 46, 0.18);
+  border: 1px solid rgba(167, 122, 46, 0.55);
 }
 
 .nav__link--cta {
-  color: #1c1405 !important;
-  background: var(--cyan);
+  color: #111a18 !important;
+  background: var(--brass);
+  border: 1px solid rgba(30, 44, 42, 0.6);
+  font-weight: 700;
 }
 
-.nav__link--cta:hover {
-  background: linear-gradient(120deg, #f0c97a, var(--cyan));
-  color: #1c1405;
-}
+.nav__link--cta:hover { background: var(--brass-2); color: #111a18; }
 
 .nav-new {
-  background: rgba(226, 180, 95, 0.18);
-  color: var(--cyan);
-  border-color: rgba(226, 180, 95, 0.4);
+  background: var(--seal);
+  color: #f6efe0;
+  border: 1px solid rgba(30, 44, 42, 0.35);
 }
 
-.brand { color: var(--text); }
-.brand span { color: var(--cyan); }
+.nav__toggle { color: var(--ink); border-color: rgba(30, 44, 42, 0.3); }
 
-/* 按钮 */
+.lang-toggle button { color: var(--ink-3); }
+.lang-toggle button[aria-pressed="true"] { color: #111a18; background: var(--brass); }
+
+/* ---------- 按钮：黄铜小方钮 ---------- */
+.btn {
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: filter 0.16s ease, transform 0.16s ease, background 0.16s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
 .btn--primary {
-  background: linear-gradient(120deg, #efc574, var(--cyan));
-  color: #1c1405;
-  box-shadow: 0 14px 34px -16px rgba(226, 180, 95, 0.75);
+  color: #111a18;
+  background: var(--brass);
+  border: 1px solid rgba(30, 44, 42, 0.6);
+  box-shadow: 3px 3px 0 rgba(7, 24, 29, 0.28);
 }
 
-.btn--primary:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
+.btn--primary:hover { background: var(--brass-2); box-shadow: 3px 3px 0 rgba(7, 24, 29, 0.28); }
 
 .btn--ghost {
-  border-color: rgba(226, 180, 95, 0.4);
-  color: var(--text);
-  background: rgba(226, 180, 95, 0.06);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.25);
 }
 
-.btn--ghost:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-  background: rgba(226, 180, 95, 0.12);
+.btn--ghost:hover { border-color: var(--brass); color: var(--gold-dim); background: rgba(167, 122, 46, 0.1); }
+
+/* ---------- 文字 ---------- */
+h1, h2, h3 { color: var(--ink); }
+.eyebrow {
+  color: var(--gold-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+}
+.eyebrow::before { background: linear-gradient(90deg, transparent, var(--brass)); }
+.lead { color: var(--ink-2); }
+
+.textlink { color: var(--gold-dim); }
+.textlink:hover { border-bottom-color: var(--brass); }
+.textlink--muted { color: var(--ink-3); }
+.textlink--muted:hover { color: var(--ink); border-bottom-color: var(--line-strong); }
+
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  border-radius: 2px;
+  border: 1px solid rgba(30, 44, 42, 0.3);
+  background: rgba(167, 122, 46, 0.08);
 }
 
-/* 卡片：描金细边 + 深海底 */
-.card {
-  border-color: var(--line);
+/* ---------- 海图纸卡 ---------- */
+.hub-sheet,
+.mycity-page main {
+  position: relative;
   background:
-    linear-gradient(180deg, rgba(226, 180, 95, 0.045), rgba(255, 255, 255, 0.008));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 28%),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(30, 44, 42, 0.045) 23px 24px),
+    var(--paper);
+  border: 1px solid rgba(30, 44, 42, 0.5);
+  border-radius: 2px;
+  box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.28), 0 46px 100px rgba(0, 0, 0, 0.55);
 }
 
-.card:hover {
-  border-color: rgba(226, 180, 95, 0.42);
-  background:
-    linear-gradient(180deg, rgba(226, 180, 95, 0.07), rgba(255, 255, 255, 0.01));
+.hub-sheet {
+  max-width: 1040px;
+  margin: 34px auto 0;
+  padding: clamp(28px, 4vw, 46px) clamp(18px, 4vw, 46px) clamp(30px, 4vw, 44px);
 }
 
-.eyebrow { color: var(--cyan); }
-.eyebrow::before { background: linear-gradient(90deg, transparent, var(--cyan)); }
-
-.contact-band {
-  border-color: var(--line-strong);
-  background:
-    radial-gradient(600px 300px at 85% 0%, rgba(226, 180, 95, 0.14), transparent 70%),
-    radial-gradient(500px 300px at 5% 100%, rgba(46, 142, 150, 0.14), transparent 70%),
-    linear-gradient(180deg, rgba(15, 32, 44, 0.92), rgba(8, 13, 22, 0.94));
+/* 红章 */
+.hub-sheet::after,
+.mycity-page main::after {
+  content: "游戏中心";
+  position: absolute;
+  right: clamp(16px, 3vw, 34px);
+  top: clamp(16px, 3vw, 32px);
+  width: 78px;
+  height: 78px;
+  padding: 10px;
+  border: 2px solid var(--seal);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 3px;
+  color: var(--seal);
+  opacity: 0.4;
+  transform: rotate(-13deg);
+  pointer-events: none;
+  z-index: 2;
 }
 
-.gallery figure { background: #071018; }
-.spec { background: #081420; }
+.mycity-page main::after { content: "市规划局"; }
 
 /* ============================================================
-   游戏中心首页
+   首页
    ============================================================ */
 
 .game-hero {
-  padding: clamp(64px, 10vw, 140px) 0 clamp(36px, 5vw, 64px);
+  padding: 0 0 clamp(16px, 2.4vw, 28px);
 }
 
 .game-hero h1 {
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  position: relative;
+  margin: 16px 0 20px;
+  padding-bottom: 12px;
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 56px);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  margin: 20px 0 22px;
+  letter-spacing: 5px;
+  line-height: 1.16;
+  color: var(--ink);
+}
+
+.game-hero h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  background: var(--brass);
 }
 
 .game-hero__grad {
-  background: linear-gradient(100deg, #e2b45f 0%, #f3d38f 35%, #58c7b4 70%, #e2b45f 100%);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: game-pan 11s linear infinite;
+  color: var(--ink);
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
 }
 
-@keyframes game-pan {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
-}
-
-.game-hero .lead { max-width: 620px; }
+.game-hero .lead { max-width: 620px; font-size: 15.5px; line-height: 1.85; }
 
 .game-hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
-  margin-top: 26px;
+  gap: 8px 22px;
+  margin-top: 22px;
   font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--dim);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
 }
 
-.game-hero__meta b { color: var(--cyan); font-weight: 600; }
+.game-hero__meta b { color: var(--gold-dim); font-weight: 700; }
 
 /* 游戏列表 */
-.games-list { display: grid; gap: 24px; }
+.games-list { display: grid; gap: 18px; }
 
 .game-card {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  border-radius: 18px;
+  border-radius: 2px;
   border: 1px solid var(--line-strong);
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(15, 30, 40, 0.92), rgba(8, 15, 22, 0.94));
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  background: rgba(255, 255, 255, 0.3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .game-card:hover {
-  border-color: rgba(226, 180, 95, 0.55);
-  transform: translateY(-2px);
+  border-color: var(--brass);
+  box-shadow: 4px 4px 0 rgba(7, 24, 29, 0.14);
 }
 
 .game-card__media {
   position: relative;
-  min-height: 260px;
-  background: #060e14;
+  min-height: 250px;
+  background: #201a14;
   overflow: hidden;
+  border-right: 1px solid var(--line);
 }
 
 .game-card__media img {
@@ -213,20 +353,20 @@
 
 .game-card__badge {
   position: absolute;
-  left: 14px;
-  top: 14px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(8, 17, 24, 0.82);
-  border: 1px solid rgba(226, 180, 95, 0.4);
-  color: var(--cyan);
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--paper2);
+  border: 1px solid rgba(30, 44, 42, 0.4);
+  color: var(--gold-dim);
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
 }
 
 .game-card__body {
-  padding: clamp(22px, 3vw, 38px);
+  padding: clamp(20px, 3vw, 32px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -234,79 +374,102 @@
 
 .game-card__no {
   font-family: var(--mono);
-  font-size: 12px;
-  color: var(--dim);
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  color: var(--gold-dim);
+  letter-spacing: 0.18em;
 }
 
 .game-card__body h2 {
-  font-size: clamp(26px, 2.8vw, 36px);
-  margin: 10px 0 4px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  letter-spacing: 4px;
+  margin: 8px 0 2px;
+  color: var(--ink);
 }
 
 .game-card__sub {
   font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--dim);
-  letter-spacing: 0.08em;
-  margin-bottom: 14px;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
 }
 
 .game-card__body p {
-  color: var(--muted);
-  font-size: 15px;
+  color: var(--ink-2);
+  font-size: 14px;
   line-height: 1.8;
 }
 
 .game-card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin: 18px 0 22px;
+  gap: 6px;
+  margin: 16px 0 20px;
 }
 
 .game-card__tags span {
   font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--text);
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(226, 180, 95, 0.06);
+  font-size: 11px;
+  color: var(--ink-2);
+  padding: 3px 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(30, 44, 42, 0.3);
+  background: rgba(167, 122, 46, 0.08);
 }
 
 /* 筹备中的占位卡 */
 .game-card--soon {
   grid-template-columns: 1fr;
   border-style: dashed;
-  border-color: var(--line);
-  background: rgba(10, 20, 28, 0.55);
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.16);
   text-align: center;
-  padding: clamp(28px, 4vw, 46px);
+  padding: clamp(24px, 3.4vw, 38px);
 }
 
-.game-card--soon:hover { transform: none; border-color: var(--line); }
+.game-card--soon:hover { box-shadow: none; border-color: var(--line-strong); }
+.game-card--soon .game-card__no { color: var(--gold-dim); }
+.game-card--soon h3 { font-family: var(--serif); font-size: 19px; letter-spacing: 2px; margin: 8px 0 6px; color: var(--ink); }
+.game-card--soon p { color: var(--ink-3); font-size: 13px; }
 
-.game-card--soon .game-card__no { color: var(--cyan); }
-.game-card--soon h3 { font-size: 20px; margin: 10px 0 8px; }
-.game-card--soon p { color: var(--muted); font-size: 14px; }
+/* 章节标题（在纸卡上） */
+.section-head { max-width: 720px; margin-bottom: clamp(22px, 3vw, 34px); }
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: 4px;
+  margin: 10px 0 0;
+  color: var(--ink);
+}
+.section { padding: clamp(26px, 3.4vw, 40px) 0 0; }
+.section--tight { padding: clamp(22px, 3vw, 34px) 0 0; }
 
-/* 用 main.js 的语言切换时，中文/英文切换按钮沿用原样式 */
-.lang-toggle button {
-  color: var(--muted);
+/* ============================================================
+   页脚（深色底上）
+   ============================================================ */
+.footer {
+  border-top: 1px solid rgba(200, 170, 110, 0.2);
+  padding: 28px 0 40px;
+  margin-top: clamp(36px, 5vw, 64px);
+  color: rgba(232, 226, 209, 0.72);
 }
 
-.lang-toggle button[aria-pressed="true"] {
-  color: #1c1405;
-  background: var(--cyan);
-}
+.footer__inner { color: rgba(232, 226, 209, 0.72); }
+.footer a { color: rgba(232, 226, 209, 0.86); }
+.footer a:hover { color: var(--brass-2); }
+
+/* 滚动进度条改黄铜 */
+.scroll-progress i { background: linear-gradient(90deg, var(--brass), var(--brass-2)); }
 
 @media (max-width: 860px) {
+  .hub-sheet { margin: 14px 10px 0; }
   .game-card { grid-template-columns: minmax(0, 1fr); }
-  .game-card__media { min-height: 0; aspect-ratio: 16 / 9; }
+  .game-card__media { min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
+  .hub-sheet::after { width: 60px; height: 60px; font-size: 9px; letter-spacing: 2px; padding: 6px; opacity: 0.34; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-hero__grad { animation: none; }
-  .game-card, .game-card__media img { transition: none; }
+  .game-card, .game-card__media img, .btn { transition: none; }
+  .game-card:hover .game-card__media img { transform: none; }
 }
