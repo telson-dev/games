@@ -553,6 +553,16 @@
         if (value !== null) el.innerHTML = value;
       });
 
+      /* 占位符 / 无障碍标签 / 标题 / 图片说明也跟随语言 */
+      ['placeholder', 'aria-label', 'title', 'alt'].forEach(function (name) {
+        document.querySelectorAll('[data-zh-' + name + ']').forEach(function (el) {
+          var attr = 'data-' + (isEn ? 'en' : (isTw ? 'zh-tw' : 'zh')) + '-' + name;
+          var value = el.getAttribute(attr);
+          if (value === null && isTw) value = el.getAttribute('data-zh-' + name);
+          if (value !== null) el.setAttribute(name, value);
+        });
+      });
+
       translateTextNodes(lang);
       syncCopyButtons(lang);
 
@@ -570,6 +580,7 @@
       syncPromoVideo(lang);
 
       try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('telson:lang', { detail: { lang: lang } })); } catch (e) {}
     }
 
     // 影片跟着语言换字幕：站点是三语，但嵌的影片原来只有简中版，

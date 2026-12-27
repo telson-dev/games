@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"我的城市","alternateName":"My City","url":"https://game.telson.dev/my-city/","description":"种子生成的海岛城市经营游戏，2.5D 等距视角，支持填海造陆与昼夜变化。","genre":"城市经营","gamePlatform":"Web","applicationCategory":"Game","operatingSystem":"任意（浏览器）","author":{"@type":"Person","name":"telson","url":"https://telson.dev/"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css?v=20261219a">
 <link rel="stylesheet" href="../assets/css/site.css?v=20261226a">
-<link rel="stylesheet" href="my-city.css?v=20261227a">
+<link rel="stylesheet" href="my-city.css?v=20261228a">
 </head>
 <body class="mycity-page" data-title-zh="我的城市 — 一座由种子决定的小岛 | game.telson.dev" data-title-tw="我的城市 — 一座由種子決定的小島 | game.telson.dev" data-title-en="My City — an island decided by a seed | game.telson.dev">
 
@@ -37,10 +37,10 @@
       <img src="../assets/img/cityhall.png" alt="telson games">
       telson<span>.games</span>
     </a>
-    <button class="nav__toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav-links">
+    <button class="nav__toggle" type="button" aria-label="菜单" data-zh-aria-label="菜单" data-zh-tw-aria-label="選單" data-en-aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <nav class="nav__links" id="nav-links" aria-label="主导航">
+    <nav class="nav__links" id="nav-links" aria-label="主导航" data-zh-aria-label="主导航" data-zh-tw-aria-label="主導覽" data-en-aria-label="Main navigation">
       <a class="nav__link" href="../" data-zh="首页" data-zh-tw="首頁" data-en="Home">首页</a>
       <a class="nav__link" href="./" aria-current="page" data-zh="我的城市" data-zh-tw="我的城市" data-en="My City">我的城市</a>
       <div class="lang-toggle" role="group" aria-label="语言 / Language">
@@ -58,18 +58,18 @@
   <!-- ============ hero ============ -->
   <section class="page-hero">
     <div class="wrap">
-      <div class="page-hero__badge"><span class="dot-live"></span>网页小游戏 · 无需下载</div>
-      <h1>我的城市<em>.</em></h1>
-      <p class="lead" style="max-width:640px">
+      <div class="page-hero__badge"><span class="dot-live"></span><span data-zh="网页小游戏 · 无需下载" data-zh-tw="網頁小遊戲 · 無需下載" data-en="Browser game · No download">网页小游戏 · 无需下载</span></div>
+      <h1 data-zh="我的城市<em>.</em>" data-zh-tw="我的城市<em>.</em>" data-en="My City<em>.</em>">我的城市<em>.</em></h1>
+      <p class="lead" style="max-width:640px" data-zh="海中央的一座小岛，<strong>大小和形状由地图种子决定</strong>。从一片什么都没有的荒岛开始：开荒、修路、直接选建筑盖楼、通水通电，把荒岛经营成一座城市。地不够？填海造陆。" data-zh-tw="海中央的一座小島，<strong>大小和形狀由地圖種子決定</strong>。從一片什麼都沒有的荒島開始：開荒、修路、直接選建築蓋樓、通水通電，把荒島經營成一座城市。地不夠？填海造陸。" data-en="A small island in the middle of the sea, <strong>its size and shape decided by a map seed</strong>. Start from an empty island: clear land, build roads, pick buildings directly, wire up water and power — and turn it into a city. Running out of room? Reclaim land from the sea.">
         海中央的一座小岛，<strong>大小和形状由地图种子决定</strong>。
         从一片什么都没有的荒岛开始：开荒、修路、直接选建筑盖楼、通水通电，
         把荒岛经营成一座城市。地不够？填海造陆。
       </p>
       <div class="btn-row" style="margin-top:30px">
-        <a class="btn btn--primary" href="play/">立即开始 →</a>
+        <a class="btn btn--primary" href="play/" data-zh="立即开始 →" data-zh-tw="立即開始 →" data-en="Play now →">立即开始 →</a>
         <a class="btn btn--ghost" id="heroAuthBtn" href="#account" data-zh="登录 / 注册" data-zh-tw="登入 / 註冊" data-en="Sign in / Sign up">登录 / 注册</a>
       </div>
-      <p class="muted" style="margin-top:14px;font-size:13.5px">
+      <p class="muted" style="margin-top:14px;font-size:13.5px" data-zh="进度自动保存在云端（也可离线本地存档）；换设备登录同一个账号就能接着玩。" data-zh-tw="進度自動儲存在雲端（也可離線本地存檔）；換裝置登入同一個帳號就能接著玩。" data-en="Progress is saved to the cloud automatically (local saves work offline too); sign in on another device and pick up where you left off.">
         进度自动保存在云端（也可离线本地存档）；换设备登录同一个账号就能接着玩。
       </p>
     </div>
@@ -80,12 +80,12 @@
     <div class="wrap">
       <div class="gallery reveal">
         <figure>
-          <img src="../assets/img/my-city.jpg" alt="我的城市：发展中的海岛城市，白天" loading="lazy" width="1600" height="900">
-          <figcaption>白天 · 街区长起来之后</figcaption>
+          <img src="../assets/img/my-city.jpg" alt="我的城市：发展中的海岛城市，白天" data-zh-alt="我的城市：发展中的海岛城市，白天" data-zh-tw-alt="我的城市：發展中的海島城市，白天" data-en-alt="My City: a growing island city, daytime" loading="lazy" width="1600" height="900">
+          <figcaption data-zh="白天 · 街区长起来之后" data-zh-tw="白天 · 街區長起來之後" data-en="Daytime · once the streets fill in">白天 · 街区长起来之后</figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/my-city-night.jpg" alt="我的城市：同一座岛的夜晚，窗户与路灯亮起" loading="lazy" width="1600" height="900">
-          <figcaption>夜晚 · 窗户和路灯会亮</figcaption>
+          <img src="../assets/img/my-city-night.jpg" alt="我的城市：同一座岛的夜晚，窗户与路灯亮起" data-zh-alt="我的城市：同一座岛的夜晚，窗户与路灯亮起" data-zh-tw-alt="我的城市：同一座島的夜晚，窗戶與路燈亮起" data-en-alt="My City: the same island at night, windows and streetlights lit" loading="lazy" width="1600" height="900">
+          <figcaption data-zh="夜晚 · 窗户和路灯会亮" data-zh-tw="夜晚 · 窗戶和路燈會亮" data-en="Night · windows and streetlights glow">夜晚 · 窗户和路灯会亮</figcaption>
         </figure>
       </div>
     </div>
@@ -95,46 +95,46 @@
   <section class="section section--tight" id="account">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">账号与存档</p>
-        <h2>登录一次，存档跟着你走</h2>
-        <p class="lead">注册即可保存 3 个云端存档槽，自动存档同步到服务器；不登录也能玩，进度存在本机浏览器里。</p>
+        <p class="eyebrow" data-zh="账号与存档" data-zh-tw="帳號與存檔" data-en="Account &amp; saves">账号与存档</p>
+        <h2 data-zh="登录一次，存档跟着你走" data-zh-tw="登入一次，存檔跟著你走" data-en="Sign in once, your saves follow you">登录一次，存档跟着你走</h2>
+        <p class="lead" data-zh="注册即可保存 3 个云端存档槽，自动存档同步到服务器；不登录也能玩，进度存在本机浏览器里。" data-zh-tw="註冊即可儲存 3 個雲端存檔槽，自動存檔同步到伺服器；不登入也能玩，進度存在本機瀏覽器裡。" data-en="Sign up to keep 3 cloud save slots with autosaves synced to the server. You can play without an account too — progress stays in this browser.">注册即可保存 3 个云端存档槽，自动存档同步到服务器；不登录也能玩，进度存在本机浏览器里。</p>
       </div>
 
       <div class="grid grid--2" style="gap:18px">
         <div class="card reveal" id="authCard">
-          <h3 id="authTitle" style="font-size:17px;margin-bottom:16px">登录 / 注册</h3>
+          <h3 id="authTitle" style="font-size:17px;margin-bottom:16px" data-zh="登录 / 注册" data-zh-tw="登入 / 註冊" data-en="Sign in / Sign up">登录 / 注册</h3>
           <form id="authForm" autocomplete="on" novalidate>
             <label class="field">
-              <span>用户名</span>
-              <input id="authUser" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="3～24 位，字母数字下划线" required>
+              <span data-zh="用户名" data-zh-tw="使用者名稱" data-en="Username">用户名</span>
+              <input id="authUser" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="3～24 位，字母数字下划线" data-zh-placeholder="3～24 位，字母数字下划线" data-zh-tw-placeholder="3～24 位，字母數字底線" data-en-placeholder="3–24 characters: letters, digits, underscore" required>
             </label>
             <label class="field">
-              <span>密码</span>
-              <input id="authPass" name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="至少 8 位" required>
+              <span data-zh="密码" data-zh-tw="密碼" data-en="Password">密码</span>
+              <input id="authPass" name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="至少 8 位" data-zh-placeholder="至少 8 位" data-zh-tw-placeholder="至少 8 位" data-en-placeholder="At least 8 characters" required>
             </label>
             <div class="btn-row" style="margin-top:16px">
-              <button class="btn btn--primary" type="submit" data-act="login" id="btnLogin">登录</button>
-              <button class="btn btn--ghost" type="button" data-act="register" id="btnRegister">注册新账号</button>
+              <button class="btn btn--primary" type="submit" data-act="login" id="btnLogin" data-zh="登录" data-zh-tw="登入" data-en="Sign in">登录</button>
+              <button class="btn btn--ghost" type="button" data-act="register" id="btnRegister" data-zh="注册新账号" data-zh-tw="註冊新帳號" data-en="Create account">注册新账号</button>
             </div>
             <p id="authMsg" class="auth-msg" role="status" aria-live="polite"></p>
           </form>
           <div id="authLogged" hidden>
-            <p class="auth-user">已登录：<strong id="authWho"></strong></p>
-            <p class="muted" style="font-size:13.5px;margin:0">在右侧「云端存档」里可以继续游玩，或退出登录。</p>
+            <p class="auth-user"><span data-zh="已登录：" data-zh-tw="已登入：" data-en="Signed in: ">已登录：</span><strong id="authWho"></strong></p>
+            <p class="muted" style="font-size:13.5px;margin:0" data-zh="在右侧「云端存档」里可以继续游玩，或退出登录。" data-zh-tw="在右側「雲端存檔」裡可以繼續遊玩，或登出。" data-en="Continue playing from &quot;Cloud saves&quot; on the right, or sign out.">在右侧「云端存档」里可以继续游玩，或退出登录。</p>
           </div>
         </div>
 
         <div class="card reveal" id="cloudCard">
-          <h3 style="font-size:17px;margin-bottom:16px">云端存档</h3>
+          <h3 style="font-size:17px;margin-bottom:16px" data-zh="云端存档" data-zh-tw="雲端存檔" data-en="Cloud saves">云端存档</h3>
           <div id="cloudBody">
-            <p class="muted" style="font-size:13.5px;margin:0">
+            <p class="muted" style="font-size:13.5px;margin:0" data-zh="尚未登录。登录后这里会列出你在云端的存档，可以直接读档继续。" data-zh-tw="尚未登入。登入後這裡會列出你在雲端的存檔，可以直接讀檔繼續。" data-en="Not signed in yet. Once you sign in, your cloud saves will show up here so you can load and continue.">
               尚未登录。登录后这里会列出你在云端的存档，可以直接读档继续。
             </p>
           </div>
           <ul class="ticks" style="font-size:13.5px;margin-top:16px">
-            <li>3 个手动存档槽 + 1 个自动存档</li>
-            <li>服务器只收存档数据，不记录你的操作过程</li>
-            <li>密码用加盐哈希存储，绝不明文落库</li>
+            <li data-zh="3 个手动存档槽 + 1 个自动存档" data-zh-tw="3 個手動存檔槽 + 1 個自動存檔" data-en="3 manual save slots + 1 autosave">3 个手动存档槽 + 1 个自动存档</li>
+            <li data-zh="服务器只收存档数据，不记录你的操作过程" data-zh-tw="伺服器只收存檔資料，不記錄你的操作過程" data-en="The server only stores save data, never your play history">服务器只收存档数据，不记录你的操作过程</li>
+            <li data-zh="密码用加盐哈希存储，绝不明文落库" data-zh-tw="密碼用加鹽雜湊儲存，絕不明文落庫" data-en="Passwords are stored salted and hashed, never in plain text">密码用加盐哈希存储，绝不明文落库</li>
           </ul>
         </div>
       </div>
@@ -145,49 +145,49 @@
   <section class="section section--tight">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">怎么玩</p>
-        <h2>想建什么，直接建</h2>
-        <p class="lead">开荒拿地、修路连到市政厅，再从九种建筑里直接选——低层住宅楼、临街商铺、小型工厂，盖下去即时建成。</p>
+        <p class="eyebrow" data-zh="怎么玩" data-zh-tw="怎麼玩" data-en="How to play">怎么玩</p>
+        <h2 data-zh="想建什么，直接建" data-zh-tw="想建什麼，直接建" data-en="Pick a building, place it — done">想建什么，直接建</h2>
+        <p class="lead" data-zh="开荒拿地、修路连到市政厅，再从住宅、商铺、分类工厂、矿井和旅游设施里直接选，盖下去即时建成；还能划旅游区、借市政贷款。" data-zh-tw="開荒拿地、修路連到市政廳，再從住宅、商鋪、分類工廠、礦井和旅遊設施裡直接選，蓋下去即時建成；還能劃旅遊區、借市政貸款。" data-en="Clear land, connect roads to the city hall, then pick from homes, shops, classified factories, mines and tourist facilities — they go up instantly. You can also zone tourism districts and take municipal loans.">开荒拿地、修路连到市政厅，再从住宅、商铺、分类工厂、矿井和旅游设施里直接选，盖下去即时建成；还能划旅游区、借市政贷款。</p>
       </div>
 
       <div class="grid grid--2" style="gap:18px">
         <div class="card reveal">
-          <h3 style="font-size:17px;margin-bottom:16px">开局四步</h3>
+          <h3 style="font-size:17px;margin-bottom:16px" data-zh="开局四步" data-zh-tw="開局四步" data-en="First four steps">开局四步</h3>
           <ul class="ticks" style="font-size:14.5px">
-            <li><strong>开荒</strong>：草地/沙滩/林地/缓丘，地块必须先开荒才能动工</li>
-            <li><strong>修路</strong>：路必须连到市政厅，否则没人来</li>
-            <li><strong>通水电</strong>：小型水站 + 风力发电机，覆盖范围内建筑才运转</li>
-            <li><strong>盖楼</strong>：住宅/商业/工业九种建筑，低/中/高三档直接选、即时建成</li>
+            <li data-zh="<strong>开荒</strong>：草地/沙滩/林地/缓丘，地块必须先开荒才能动工" data-zh-tw="<strong>開荒</strong>：草地/沙灘/林地/緩丘，地塊必須先開荒才能動工" data-en="<strong>Clear land</strong>: grass / beach / forest / hill — every tile must be cleared before building"><strong>开荒</strong>：草地/沙滩/林地/缓丘，地块必须先开荒才能动工</li>
+            <li data-zh="<strong>修路</strong>：路必须连到市政厅，否则没人来" data-zh-tw="<strong>修路</strong>：路必須連到市政廳，否則沒人來" data-en="<strong>Roads</strong>: roads must connect to the city hall, or nobody comes"><strong>修路</strong>：路必须连到市政厅，否则没人来</li>
+            <li data-zh="<strong>通水电</strong>：小型水站 + 风力发电机，覆盖范围内建筑才运转" data-zh-tw="<strong>通水電</strong>：小型水站 + 風力發電機，覆蓋範圍內建築才運轉" data-en="<strong>Water &amp; power</strong>: a small water station + wind turbine keep buildings inside coverage running"><strong>通水电</strong>：小型水站 + 风力发电机，覆盖范围内建筑才运转</li>
+            <li data-zh="<strong>盖楼</strong>：住宅/商业/工业多档建筑直接选、即时建成" data-zh-tw="<strong>蓋樓</strong>：住宅/商業/工業多檔建築直接選、即時建成" data-en="<strong>Build</strong>: homes, shops and industry in several tiers — pick one and it goes up instantly"><strong>盖楼</strong>：住宅/商业/工业多档建筑直接选、即时建成</li>
           </ul>
         </div>
         <div class="card reveal">
-          <h3 style="font-size:17px;margin-bottom:16px">城市会自己运转</h3>
+          <h3 style="font-size:17px;margin-bottom:16px" data-zh="城市会自己运转" data-zh-tw="城市會自己運轉" data-en="The city runs itself">城市会自己运转</h3>
           <ul class="ticks" style="font-size:14.5px">
-            <li>住宅提供人口，商业和工业提供岗位，人口需要工作</li>
-            <li>税收＝人口税＋岗位税，维护费每月自动扣除</li>
-            <li>缺水缺电、道路不通的建筑会停摆，长期停摆会荒废</li>
-            <li>没人住、没配套的建筑会荒废，地价也会跟着掉</li>
+            <li data-zh="住宅提供人口，商业和工业提供岗位，人口需要工作" data-zh-tw="住宅提供人口，商業和工業提供崗位，人口需要工作" data-en="Housing brings residents, shops and industry bring jobs — and residents need work">住宅提供人口，商业和工业提供岗位，人口需要工作</li>
+            <li data-zh="税收＝人口税＋岗位税，维护费每月自动扣除" data-zh-tw="稅收＝人口稅＋崗位稅，維護費每月自動扣除" data-en="Tax = resident tax + job tax; upkeep is deducted every month">税收＝人口税＋岗位税，维护费每月自动扣除</li>
+            <li data-zh="缺水缺电、道路不通的建筑会停摆，长期停摆会荒废" data-zh-tw="缺水缺電、道路不通的建築會停擺，長期停擺會荒廢" data-en="Buildings without water, power or a connected road stall — and eventually decay">缺水缺电、道路不通的建筑会停摆，长期停摆会荒废</li>
+            <li data-zh="没人住、没配套的建筑会荒废，地价也会跟着掉" data-zh-tw="沒人住、沒配套的建築會荒廢，地價也會跟著掉" data-en="Empty or unserved buildings decay, and land values fall with them">没人住、没配套的建筑会荒废，地价也会跟着掉</li>
           </ul>
         </div>
       </div>
 
       <div class="grid grid--2" style="gap:18px;margin-top:18px">
         <div class="card reveal">
-          <h3 style="font-size:17px;margin-bottom:16px">海是边界，也是机会</h3>
+          <h3 style="font-size:17px;margin-bottom:16px" data-zh="海是边界，也是机会" data-zh-tw="海是邊界，也是機會" data-en="The sea is a border — and an opportunity">海是边界，也是机会</h3>
           <ul class="ticks" style="font-size:14.5px">
-            <li>填海造陆必须紧邻陆地，不能凭空造岛</li>
-            <li>造价按离岸深度递增：¥800 → ¥1,500 → ¥2,200 …（≥6 格封顶 ¥5,000）</li>
-            <li>新填的地先铺路才能接进城市</li>
-            <li>沿海地块地价更高，沙滩次之</li>
+            <li data-zh="填海造陆必须紧邻陆地，不能凭空造岛" data-zh-tw="填海造陸必須緊鄰陸地，不能憑空造島" data-en="Land reclamation must touch existing land — no islands out of nowhere">填海造陆必须紧邻陆地，不能凭空造岛</li>
+            <li data-zh="造价按离岸深度递增：¥800 → ¥1,500 → ¥2,200 …（≥6 格封顶 ¥5,000）" data-zh-tw="造價按離岸深度遞增：¥800 → ¥1,500 → ¥2,200 …（≥6 格封頂 ¥5,000）" data-en="Cost rises with distance from shore: ¥800 → ¥1,500 → ¥2,200 … (capped at ¥5,000 from 6 tiles out)">造价按离岸深度递增：¥800 → ¥1,500 → ¥2,200 …（≥6 格封顶 ¥5,000）</li>
+            <li data-zh="新填的地先铺路才能接进城市" data-zh-tw="新填的地先鋪路才能接進城市" data-en="Newly reclaimed land needs a road to join the city">新填的地先铺路才能接进城市</li>
+            <li data-zh="沿海地块地价更高，沙滩次之" data-zh-tw="沿海地塊地價更高，沙灘次之" data-en="Coastal plots are worth more, beaches next">沿海地块地价更高，沙滩次之</li>
           </ul>
         </div>
         <div class="card reveal">
-          <h3 style="font-size:17px;margin-bottom:16px">时间与昼夜</h3>
+          <h3 style="font-size:17px;margin-bottom:16px" data-zh="时间与昼夜" data-zh-tw="時間與晝夜" data-en="Time and day-night cycle">时间与昼夜</h3>
           <ul class="ticks" style="font-size:14.5px">
-            <li>1× 速度下 5 分钟走完一天</li>
-            <li>支持 0 / 1 / 2 / 4 / 8 / 16 / 32 / 64 / 128 倍速</li>
-            <li>天黑后路灯与窗户亮起，城市换一张脸</li>
-            <li>经营模式要算账（赤字不能动工）；沙盒模式资金无限</li>
+            <li data-zh="1× 速度下 5 分钟走完一天" data-zh-tw="1× 速度下 5 分鐘走完一天" data-en="At 1× speed, one day takes 5 minutes">1× 速度下 5 分钟走完一天</li>
+            <li data-zh="支持 0 / 1 / 2 / 4 / 8 / 16 / 32 / 64 / 128 倍速" data-zh-tw="支援 0 / 1 / 2 / 4 / 8 / 16 / 32 / 64 / 128 倍速" data-en="Speeds: 0 / 1 / 2 / 4 / 8 / 16 / 32 / 64 / 128×">支持 0 / 1 / 2 / 4 / 8 / 16 / 32 / 64 / 128 倍速</li>
+            <li data-zh="天黑后路灯与窗户亮起，城市换一张脸" data-zh-tw="天黑後路燈與窗戶亮起，城市換一張臉" data-en="After dark, streetlights and windows light up and the city changes face">天黑后路灯与窗户亮起，城市换一张脸</li>
+            <li data-zh="经营模式要算账（赤字不能动工）；沙盒模式资金无限" data-zh-tw="經營模式要算賬（赤字不能動工）；沙盒模式資金無限" data-en="Manage mode keeps a budget (no building in the red); sandbox mode has unlimited funds">经营模式要算账（赤字不能动工）；沙盒模式资金无限</li>
           </ul>
         </div>
       </div>
@@ -198,24 +198,24 @@
   <section class="section section--tight">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">技术做法</p>
-        <h2>手写 Canvas，没有框架</h2>
+        <p class="eyebrow" data-zh="技术做法" data-zh-tw="技術做法" data-en="Under the hood">技术做法</p>
+        <h2 data-zh="手写 Canvas，没有框架" data-zh-tw="手寫 Canvas，沒有框架" data-en="Hand-written Canvas, no framework">手写 Canvas，没有框架</h2>
       </div>
       <div class="grid grid--2" style="gap:18px">
         <div class="card reveal">
           <ul class="ticks" style="font-size:14.5px">
-            <li><strong>种子生成</strong>：极坐标 + 椭圆拉伸 + 角向谐波 + 海岸噪声，同种子逐字节一致</li>
-            <li><strong>2.5D</strong>：等距投影 + 体块建筑三面分色，地形整层离屏缓存</li>
-            <li><strong>昼夜</strong>：合成图层压暗 + 灯光加亮，静态渐变烘成位图</li>
-            <li><strong>性能</strong>：最大岛一帧约 16.5ms（无 GPU 的软件光栅化下实测）</li>
+            <li data-zh="<strong>种子生成</strong>：极坐标 + 椭圆拉伸 + 角向谐波 + 海岸噪声，同种子逐字节一致" data-zh-tw="<strong>種子生成</strong>：極座標 + 橢圓拉伸 + 角向諧波 + 海岸噪聲，同種子逐位元組一致" data-en="<strong>Seed generation</strong>: polar coordinates + elliptical stretch + angular harmonics + coastline noise — byte-identical for the same seed"><strong>种子生成</strong>：极坐标 + 椭圆拉伸 + 角向谐波 + 海岸噪声，同种子逐字节一致</li>
+            <li data-zh="<strong>2.5D</strong>：等距投影 + 体块建筑三面分色，地形整层离屏缓存" data-zh-tw="<strong>2.5D</strong>：等距投影 + 體塊建築三面分色，地形整層離屏快取" data-en="<strong>2.5D</strong>: isometric projection + three-tone block buildings, terrain cached offscreen"><strong>2.5D</strong>：等距投影 + 体块建筑三面分色，地形整层离屏缓存</li>
+            <li data-zh="<strong>昼夜</strong>：合成图层压暗 + 灯光加亮，静态渐变烘成位图" data-zh-tw="<strong>晝夜</strong>：合成圖層壓暗 + 燈光加亮，靜態漸變烘成點陣圖" data-en="<strong>Day-night</strong>: composite darkening + light overlay, static gradients baked to bitmaps"><strong>昼夜</strong>：合成图层压暗 + 灯光加亮，静态渐变烘成位图</li>
+            <li data-zh="<strong>性能</strong>：最大岛一帧约 16.5ms（无 GPU 的软件光栅化下实测）" data-zh-tw="<strong>效能</strong>：最大島一幀約 16.5ms（無 GPU 的軟體光柵化下實測）" data-en="<strong>Performance</strong>: about 16.5 ms per frame on the largest island (measured with software rasterization, no GPU)"><strong>性能</strong>：最大岛一帧约 16.5ms（无 GPU 的软件光栅化下实测）</li>
           </ul>
         </div>
         <div class="card reveal">
           <ul class="ticks" style="font-size:14.5px">
-            <li><strong>后端正经做</strong>：用户注册登录、云端存档槽、密码加盐哈希</li>
-            <li><strong>零依赖前端</strong>：HTML + CSS + 原生 JS，双击就能跑</li>
-            <li><strong>离线优先</strong>：没网也能玩，登录后才同步到云端</li>
-            <li><strong>完全确定</strong>：同一份存档 + 同一个种子 = 同一座城</li>
+            <li data-zh="<strong>后端正经做</strong>：用户注册登录、云端存档槽、密码加盐哈希" data-zh-tw="<strong>後端正經做</strong>：使用者註冊登入、雲端存檔槽、密碼加鹽雜湊" data-en="<strong>Real backend</strong>: sign-up/sign-in, cloud save slots, salted password hashing"><strong>后端正经做</strong>：用户注册登录、云端存档槽、密码加盐哈希</li>
+            <li data-zh="<strong>零依赖前端</strong>：HTML + CSS + 原生 JS，双击就能跑" data-zh-tw="<strong>零依賴前端</strong>：HTML + CSS + 原生 JS，雙擊就能跑" data-en="<strong>Zero-dependency frontend</strong>: HTML + CSS + vanilla JS — double-click and play"><strong>零依赖前端</strong>：HTML + CSS + 原生 JS，双击就能跑</li>
+            <li data-zh="<strong>离线优先</strong>：没网也能玩，登录后才同步到云端" data-zh-tw="<strong>離線優先</strong>：沒網也能玩，登入後才同步到雲端" data-en="<strong>Offline first</strong>: play without a connection; sync to the cloud once signed in"><strong>离线优先</strong>：没网也能玩，登录后才同步到云端</li>
+            <li data-zh="<strong>完全确定</strong>：同一份存档 + 同一个种子 = 同一座城" data-zh-tw="<strong>完全確定</strong>：同一份存檔 + 同一個種子 = 同一座城" data-en="<strong>Fully deterministic</strong>: same save + same seed = the same city"><strong>完全确定</strong>：同一份存档 + 同一个种子 = 同一座城</li>
           </ul>
         </div>
       </div>
@@ -226,14 +226,14 @@
   <section class="section section--tight">
     <div class="wrap">
       <div class="contact-band reveal">
-        <p class="eyebrow">开始</p>
-        <h2 style="margin:14px 0 12px">挑一个种子，看看它长什么样</h2>
-        <p class="lead" style="max-width:640px">
+        <p class="eyebrow" data-zh="开始" data-zh-tw="開始" data-en="Get started">开始</p>
+        <h2 style="margin:14px 0 12px" data-zh="挑一个种子，看看它长什么样" data-zh-tw="挑一個種子，看看它長什麼樣" data-en="Pick a seed and see what it grows">挑一个种子，看看它长什么样</h2>
+        <p class="lead" style="max-width:640px" data-zh="输入种子后页面会先告诉你这张图多大、有多少陆地；不满意就换一个，进去之后再改就得重开了。" data-zh-tw="輸入種子後頁面會先告訴你這張圖多大、有多少陸地；不滿意就換一個，進去之後再改就得重開了。" data-en="After you enter a seed, the game tells you how big the map is and how much land it has. Not happy? Try another — once you start, changing it means restarting.">
           输入种子后页面会先告诉你这张图多大、有多少陆地；不满意就换一个，进去之后再改就得重开了。
         </p>
         <div class="btn-row" style="margin-top:26px">
-          <a class="btn btn--primary" href="play/">进入游戏 →</a>
-          <a class="btn btn--ghost" href="https://telson.dev/projects.html" target="_blank" rel="noopener">看别的作品</a>
+          <a class="btn btn--primary" href="play/" data-zh="进入游戏 →" data-zh-tw="進入遊戲 →" data-en="Play now →">进入游戏 →</a>
+          <a class="btn btn--ghost" href="https://telson.dev/projects.html" target="_blank" rel="noopener" data-zh="看别的作品" data-zh-tw="看別的作品" data-en="See other work">看别的作品</a>
         </div>
       </div>
     </div>
@@ -253,9 +253,9 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=20261219a" defer></script>
+<script src="../assets/js/main.js?v=20261228a" defer></script>
 <script src="api-config.js"></script>
 <script src="cloud.js"></script>
-<script src="account.js?v=20261227a" defer></script>
+<script src="account.js?v=20261228a" defer></script>
 </body>
 </html>
