@@ -9,6 +9,35 @@
   var body = $('#cloudBody');
   var btnLogin = $('#btnLogin');
   var btnRegister = $('#btnRegister');
+  var heroBtn = $('#heroAuthBtn');
+  var authTitle = $('#authTitle');
+  var authLogged = $('#authLogged');
+  var authWho = $('#authWho');
+
+  function setHeroText(zh, tw, en) {
+    if (!heroBtn) return;
+    heroBtn.setAttribute('data-zh', zh);
+    heroBtn.setAttribute('data-zh-tw', tw);
+    heroBtn.setAttribute('data-en', en);
+    var lang = 'zh';
+    try { lang = localStorage.getItem('telson.lang') || 'zh'; } catch (e) { }
+    heroBtn.textContent = lang === 'en' ? en : (lang === 'zh-TW' ? tw : zh);
+  }
+
+  function setLoggedIn(user) {
+    if (form) form.hidden = true;
+    if (authLogged) authLogged.hidden = false;
+    if (authWho) authWho.textContent = user.username;
+    if (authTitle) authTitle.textContent = '已登录';
+    setHeroText('已登录 · ' + user.username, '已登入 · ' + user.username, 'Signed in · ' + user.username);
+  }
+
+  function setGuest() {
+    if (form) form.hidden = false;
+    if (authLogged) authLogged.hidden = true;
+    if (authTitle) authTitle.textContent = '登录 / 注册';
+    setHeroText('登录 / 注册', '登入 / 註冊', 'Sign in / Sign up');
+  }
 
   function say(text, kind) {
     if (!msg) return;
@@ -35,6 +64,7 @@
   }
 
   function renderGuest(note) {
+    setGuest();
     body.innerHTML =
       '<p class="muted" style="font-size:13.5px;margin:0">' +
       (note || '尚未登录。登录后这里会列出你在云端的全部存档，可以直接读档继续。') +
@@ -42,6 +72,7 @@
   }
 
   function renderSaves(user, saves) {
+    setLoggedIn(user);
     var head = '<p class="auth-user">已登录：<strong>' + escapeHtml(user.username) + '</strong>' +
       ' <button type="button" class="linkbtn" id="btnLogout">退出</button></p>';
     if (!saves.length) {

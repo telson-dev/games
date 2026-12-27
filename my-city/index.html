@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"我的城市","alternateName":"My City","url":"https://game.telson.dev/my-city/","description":"种子生成的海岛城市经营游戏，2.5D 等距视角，支持填海造陆与昼夜变化。","genre":"城市经营","gamePlatform":"Web","applicationCategory":"Game","operatingSystem":"任意（浏览器）","author":{"@type":"Person","name":"telson","url":"https://telson.dev/"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css?v=20261219a">
 <link rel="stylesheet" href="../assets/css/site.css?v=20261226a">
-<link rel="stylesheet" href="my-city.css?v=20261226a">
+<link rel="stylesheet" href="my-city.css?v=20261227a">
 </head>
 <body class="mycity-page" data-title-zh="我的城市 — 一座由种子决定的小岛 | game.telson.dev" data-title-tw="我的城市 — 一座由種子決定的小島 | game.telson.dev" data-title-en="My City — an island decided by a seed | game.telson.dev">
 
@@ -67,7 +67,7 @@
       </p>
       <div class="btn-row" style="margin-top:30px">
         <a class="btn btn--primary" href="play/">立即开始 →</a>
-        <a class="btn btn--ghost" href="#account" data-zh="登录 / 注册" data-zh-tw="登入 / 註冊" data-en="Sign in / Sign up">登录 / 注册</a>
+        <a class="btn btn--ghost" id="heroAuthBtn" href="#account" data-zh="登录 / 注册" data-zh-tw="登入 / 註冊" data-en="Sign in / Sign up">登录 / 注册</a>
       </div>
       <p class="muted" style="margin-top:14px;font-size:13.5px">
         进度自动保存在云端（也可离线本地存档）；换设备登录同一个账号就能接着玩。
@@ -102,7 +102,7 @@
 
       <div class="grid grid--2" style="gap:18px">
         <div class="card reveal" id="authCard">
-          <h3 style="font-size:17px;margin-bottom:16px">登录 / 注册</h3>
+          <h3 id="authTitle" style="font-size:17px;margin-bottom:16px">登录 / 注册</h3>
           <form id="authForm" autocomplete="on" novalidate>
             <label class="field">
               <span>用户名</span>
@@ -118,6 +118,10 @@
             </div>
             <p id="authMsg" class="auth-msg" role="status" aria-live="polite"></p>
           </form>
+          <div id="authLogged" hidden>
+            <p class="auth-user">已登录：<strong id="authWho"></strong></p>
+            <p class="muted" style="font-size:13.5px;margin:0">在右侧「云端存档」里可以继续游玩，或退出登录。</p>
+          </div>
         </div>
 
         <div class="card reveal" id="cloudCard">
@@ -252,6 +256,6 @@
 <script src="../assets/js/main.js?v=20261219a" defer></script>
 <script src="api-config.js"></script>
 <script src="cloud.js"></script>
-<script src="account.js?v=20261121a" defer></script>
+<script src="account.js?v=20261227a" defer></script>
 </body>
 </html>

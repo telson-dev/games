@@ -157,6 +157,7 @@
 .mycity-page .contact-band .lead { color: var(--ink-2); }
 
 /* 账号表单 */
+[hidden] { display: none !important; }
 .field > span { color: var(--ink-3); font-size: 12px; letter-spacing: 0.04em; }
 
 .field input {
