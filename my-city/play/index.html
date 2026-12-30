@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>我的城市 · 2.5D 城市经营</title>
 <meta name="description" content="《我的城市》2.5D 等距城市经营小游戏：开荒、修路、直接建楼、通水通电、填海造陆，把荒岛变成一座有人住的城市。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="我的城市 · 2.5D 城市经营">
 <meta property="og:description" content="开荒、修路、直接建楼、填海造陆，把海中央的荒岛变成一座城市。">
 <link rel="canonical" href="https://game.telson.dev/my-city/play/">
-<link rel="icon" type="image/png" href="../assets/cityhall.png?v=20261230d">
-<link rel="apple-touch-icon" href="../assets/cityhall.png?v=20261230d">
-<link rel="stylesheet" href="css/style.css?v=20261230d">
+<link rel="icon" type="image/png" href="../assets/cityhall.png?v=20261230f">
+<link rel="apple-touch-icon" href="../assets/cityhall.png?v=20261230f">
+<link rel="stylesheet" href="css/style.css?v=20261230f">
 </head>
 <body>
 <div id="app">
@@ -41,12 +41,15 @@
       <div class="progress"><i id="dayBar"></i></div>
     </div>
     <div class="topbtns">
+      <button id="btnTools" class="tb tb-drawer" title="打开/收起工具栏">工具</button>
+      <button id="btnSide" class="tb tb-drawer" title="打开/收起城市面板">面板</button>
       <button id="btnBgRun" class="tb" title="仅当前页面可见时推进">后台运行：关</button>
       <button id="btnSeed" class="tb" title="查看/复制地图种子">种子</button>
       <button id="btnSave" class="tb">存档</button>
       <button id="btnMenu" class="tb">菜单</button>
     </div>
   </header>
+<div id="drawerMask"></div>
 
   <aside id="toolbar"></aside>
   <aside id="sidepanel"></aside>
@@ -101,14 +104,14 @@
 
 <script src="../api-config.js"></script>
 <script src="../cloud.js"></script>
-<script src="js/util.js?v=20261230d"></script>
-<script src="js/defs.js?v=20261230d"></script>
-<script src="js/mapgen.js?v=20261230d"></script>
-<script src="js/render.js?v=20261230d"></script>
-<script src="js/sim.js?v=20261230d"></script>
-<script src="js/ui.js?v=20261230d"></script>
-<script src="js/game.js?v=20261230d"></script>
-<script src="js/main.js?v=20261230d"></script>
+<script src="js/util.js?v=20261230f"></script>
+<script src="js/defs.js?v=20261230f"></script>
+<script src="js/mapgen.js?v=20261230f"></script>
+<script src="js/render.js?v=20261230f"></script>
+<script src="js/sim.js?v=20261230f"></script>
+<script src="js/ui.js?v=20261230f"></script>
+<script src="js/game.js?v=20261230f"></script>
+<script src="js/main.js?v=20261230f"></script>
 <script src="cloud-boot.js"></script>
 </body>
 </html>
