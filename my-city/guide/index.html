@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>玩法指南 — 我的城市 | game.telson.dev</title>
+<meta name="description" content="《我的城市》完整玩法指南：种子与世界、操作方式、开荒与填海、道路水电、矿井与七种矿脉、农场与分类工厂、旅游区、市政贷款、完整账单与全部建筑数值表。">
+<meta name="author" content="telson">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="game.telson.dev">
+<meta property="og:title" content="玩法指南 — 我的城市">
+<meta property="og:description" content="从种子、开荒、矿井、工厂、农场、旅游区到市政贷款与完整账单的完整玩法说明。">
+<meta property="og:image" content="https://game.telson.dev/assets/img/my-city.jpg">
+<meta property="og:url" content="https://game.telson.dev/my-city/guide/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081118">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://game.telson.dev/my-city/guide/">
+<link rel="stylesheet" href="../../assets/css/base.css?v=20261219a">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261226a">
+<link rel="stylesheet" href="../my-city.css?v=20261228a">
+<link rel="stylesheet" href="guide.css?v=20261231g">
+</head>
+<body class="mycity-page guide-page" data-title-zh="玩法指南 — 我的城市 | game.telson.dev" data-title-tw="玩法指南 — 我的城市 | game.telson.dev" data-title-en="Game Guide — My City | game.telson.dev">
+
+<div class="bg-field"></div>
+<div class="bg-grid"></div>
+<canvas class="grid-canvas" aria-hidden="true"></canvas>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="../../">
+      <img src="../../assets/img/cityhall.png" alt="telson games">
+      telson<span>.games</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-label="菜单" data-zh-aria-label="菜单" data-zh-tw-aria-label="選單" data-en-aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav__links" id="nav-links" aria-label="主导航" data-zh-aria-label="主导航" data-zh-tw-aria-label="主導覽" data-en-aria-label="Main navigation">
+      <a class="nav__link" href="../../" data-zh="首页" data-zh-tw="首頁" data-en="Home">首页</a>
+      <a class="nav__link" href="../" data-zh="我的城市" data-zh-tw="我的城市" data-en="My City">我的城市</a>
+      <a class="nav__link" href="./" aria-current="page" data-zh="玩法指南" data-zh-tw="玩法指南" data-en="Guide">玩法指南</a>
+      <div class="lang-toggle" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-lang="zh-TW" aria-pressed="false">繁</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="nav__link nav__link--cta" href="https://telson.dev/" data-zh="telson.dev 主站 ↗" data-zh-tw="telson.dev 主站 ↗" data-en="telson.dev ↗">telson.dev 主站 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="page-hero__badge"><span class="dot-live"></span><span data-zh="完整玩法指南 · 持续更新" data-zh-tw="完整玩法指南 · 持續更新" data-en="Complete game guide · updated regularly">完整玩法指南 · 持续更新</span></div>
+      <h1 data-zh="玩法指南<em>.</em>" data-zh-tw="玩法指南<em>.</em>" data-en="Game Guide<em>.</em>">玩法指南<em>.</em></h1>
+      <p class="lead" data-zh="从种子与世界、操作方式、开荒与填海，到矿井七种矿脉、农场与分类工厂、旅游区、市政贷款、完整账单，以及全部建筑的造价与产出数值表。" data-zh-tw="從種子與世界、操作方式、開荒與填海，到礦井七種礦脈、農場與分類工廠、旅遊區、市政貸款、完整帳單，以及全部建築的造價與產出數值表。" data-en="Everything you need: seeds and worlds, controls, clearing and reclaiming land, seven-ore mines, farms and factories, tourism zones, municipal loans, the full bill, and complete cost and output tables.">从种子与世界、操作方式、开荒与填海，到矿井七种矿脉、农场与分类工厂、旅游区、市政贷款、完整账单，以及全部建筑的造价与产出数值表。</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn--primary" href="../play/" data-zh="立即开始游戏 →" data-zh-tw="立即開始遊戲 →" data-en="Play now →">立即开始游戏 →</a>
+        <a class="btn btn--ghost" href="../" data-zh="返回我的城市页" data-zh-tw="返回我的城市頁" data-en="Back to My City">返回我的城市页</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap guide-body">
+    <nav class="toc" aria-label="目录">
+      <a href="#start" data-zh="1. 开局与种子" data-zh-tw="1. 開局與種子" data-en="1. Starting a world">1. 开局与种子</a>
+      <a href="#controls" data-zh="2. 操作方式" data-zh-tw="2. 操作方式" data-en="2. Controls">2. 操作方式</a>
+      <a href="#land" data-zh="3. 地形、开荒与填海" data-zh-tw="3. 地形、開荒與填海" data-en="3. Land, clearing &amp; reclaiming">3. 地形、开荒与填海</a>
+      <a href="#services" data-zh="4. 道路与公共服务" data-zh-tw="4. 道路與公共服務" data-en="4. Roads &amp; public services">4. 道路与公共服务</a>
+      <a href="#housing" data-zh="5. 住宅与商业" data-zh-tw="5. 住宅與商業" data-en="5. Housing &amp; shops">5. 住宅与商业</a>
+      <a href="#mine" data-zh="6. 矿井与矿脉" data-zh-tw="6. 礦井與礦脈" data-en="6. Mines &amp; ore veins">6. 矿井与矿脉</a>
+      <a href="#industry" data-zh="7. 农场与分类工厂" data-zh-tw="7. 農場與分類工廠" data-en="7. Farms &amp; factories">7. 农场与分类工厂</a>
+      <a href="#tourism" data-zh="8. 旅游区" data-zh-tw="8. 旅遊區" data-en="8. Tourism">8. 旅游区</a>
+      <a href="#loans" data-zh="9. 市政贷款" data-zh-tw="9. 市政貸款" data-en="9. Municipal loans">9. 市政贷款</a>
+      <a href="#finance" data-zh="10. 财政与完整账单" data-zh-tw="10. 財政與完整帳單" data-en="10. Finance &amp; full bill">10. 财政与完整账单</a>
+      <a href="#city" data-zh="11. 城市运转规则" data-zh-tw="11. 城市運轉規則" data-en="11. How the city runs">11. 城市运转规则</a>
+      <a href="#tables" data-zh="12. 数值总表" data-zh-tw="12. 數值總表" data-en="12. Reference tables">12. 数值总表</a>
+      <a href="#saves" data-zh="13. 存档与云存档" data-zh-tw="13. 存檔與雲端存檔" data-en="13. Saves &amp; cloud saves">13. 存档与云存档</a>
+      <a href="#tips" data-zh="14. 新手路线与技巧" data-zh-tw="14. 新手路線與技巧" data-en="14. Tips &amp; opening route">14. 新手路线与技巧</a>
+    </nav>
+
+    <!-- 1 -->
+    <section class="g-sec" id="start">
+      <h2 data-zh="1. 开局与种子" data-zh-tw="1. 開局與種子" data-en="1. Starting a world">1. 开局与种子</h2>
+      <p data-zh="《我的城市》是一座四面环海的小岛城市经营游戏。开新局时只需要填世界名称、地图种子和模式；岛的大小、形状、地图尺寸全部由种子决定，玩家不选尺寸。" data-zh-tw="《我的城市》是一座四面環海的小島城市經營遊戲。開新局時只需要填世界名稱、地圖種子和模式；島的大小、形狀、地圖尺寸全部由種子決定，玩家不選尺寸。" data-en="My City is an island city-builder surrounded by the sea. To start, you only enter a world name, a map seed and a mode — the island's size, shape and map dimensions are all decided by the seed.">《我的城市》是一座四面环海的小岛城市经营游戏。开新局时只需要填世界名称、地图种子和模式；岛的大小、形状、地图尺寸全部由种子决定，玩家不选尺寸。</p>
+      <ul>
+        <li data-zh="<strong>种子规则</strong>：支持任意字符、最多 32 个字符（按 Unicode 码点截断，去首尾空白）；<strong>留空则随机生成</strong>，不再使用日期。" data-zh-tw="<strong>種子規則</strong>：支援任意字元、最多 32 個字元（按 Unicode 碼點截斷，去首尾空白）；<strong>留空則隨機生成</strong>，不再使用日期。" data-en="<strong>Seeds</strong>: any characters, up to 32 characters (trimmed, truncated by Unicode code point). Leave it empty for a random seed — dates are no longer used."><strong>种子规则</strong>：支持任意字符、最多 32 个字符（按 Unicode 码点截断，去首尾空白）；<strong>留空则随机生成</strong>，不再使用日期。</li>
+        <li data-zh="<strong>数字种子兼容</strong>：纯数字种子沿用旧的整数解析，老种子生成的地图不变；其他字符用 FNV-1a 哈希成 32 位种子。" data-zh-tw="<strong>數字種子相容</strong>：純數字種子沿用舊的整數解析，老種子生成的地圖不變；其他字元用 FNV-1a 雜湊成 32 位種子。" data-en="<strong>Numeric seeds</strong>: all-digit seeds keep the legacy integer parsing, so old seeds still make the same island; other text is hashed with FNV-1a into a 32-bit seed."><strong>数字种子兼容</strong>：纯数字种子沿用旧的整数解析，老种子生成的地图不变；其他字符用 FNV-1a 哈希成 32 位种子。</li>
+        <li data-zh="<strong>世界大小</strong>：岛基准半径 12～20 格，地图 33×33～53×53，陆地约 481～1313 格（平均约 850 格）。同一种子永远生成同一座岛。" data-zh-tw="<strong>世界大小</strong>：島基準半徑 12～20 格，地圖 33×33～53×53，陸地約 481～1313 格（平均約 850 格）。同一種子永遠生成同一座島。" data-en="<strong>World size</strong>: island base radius 12–20 tiles, map 33×33 to 53×53, land roughly 481–1313 tiles (about 850 on average). The same seed always generates the same island."><strong>世界大小</strong>：岛基准半径 12～20 格，地图 33×33～53×53，陆地约 481～1313 格（平均约 850 格）。同一种子永远生成同一座岛。</li>
+        <li data-zh="<strong>经营模式</strong>：启动资金按地图面积计算，公式为 100,000 + 地图格数 × 250（例如 41×41 的地图约 ¥52 万）；金库为负时不能动工。" data-zh-tw="<strong>經營模式</strong>：啟動資金按地圖面積計算，公式為 100,000 + 地圖格數 × 250（例如 41×41 的地圖約 ¥52 萬）；金庫為負時不能動工。" data-en="<strong>Manage mode</strong>: starting funds scale with map area — 100,000 + tiles × 250 (about ¥520k on a 41×41 map). You cannot build while the treasury is negative."><strong>经营模式</strong>：启动资金按地图面积计算，公式为 100,000 + 地图格数 × 250（例如 41×41 的地图约 ¥52 万）；金库为负时不能动工。</li>
+        <li data-zh="<strong>沙盒模式</strong>：资金 ¥10 亿，随便造；市民仍会因失业和服务不足而不满，但财政不结算、也不提供贷款。" data-zh-tw="<strong>沙盒模式</strong>：資金 ¥10 億，隨便造；市民仍會因失業和服務不足而不滿，但財政不結算、也不提供貸款。" data-en="<strong>Sandbox mode</strong>: ¥1 billion, build freely. Citizens still get unhappy about unemployment and missing services, but money is not settled and no loans are offered."><strong>沙盒模式</strong>：资金 ¥10 亿，随便造；市民仍会因失业和服务不足而不满，但财政不结算、也不提供贷款。</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section class="g-sec" id="controls">
+      <h2 data-zh="2. 操作方式" data-zh-tw="2. 操作方式" data-en="2. Controls">2. 操作方式</h2>
+      <h3 data-zh="电脑（Chrome / Edge）" data-zh-tw="電腦（Chrome / Edge）" data-en="Desktop (Chrome / Edge)">电脑（Chrome / Edge）</h3>
+      <ul>
+        <li data-zh="左键：选择左栏工具、放置建筑、按住拖动批量刷开荒/道路/旅游区/拆除；右键：取消当前工具回到查看；中键拖动：平移视角；滚轮：以光标为中心缩放。" data-zh-tw="左鍵：選擇左欄工具、放置建築、按住拖動批次刷開荒/道路/旅遊區/拆除；右鍵：取消目前工具回到查看；中鍵拖動：平移視角；滾輪：以游標為中心縮放。" data-en="Left click: pick a tool, place buildings, hold and drag to paint clearing/roads/tourism zones/demolition. Right click: cancel the tool and return to inspect. Middle-drag: pan the camera. Wheel: zoom around the cursor.">左键：选择左栏工具、放置建筑、按住拖动批量刷开荒/道路/旅游区/拆除；右键：取消当前工具回到查看；中键拖动：平移视角；滚轮：以光标为中心缩放。</li>
+        <li data-zh="键盘：空格暂停/继续；0～8 切换速度（0 暂停、1×～128×）；WASD 或方向键平移；Q 开荒、E 道路；Esc 取消工具/关闭弹窗。" data-zh-tw="鍵盤：空白鍵暫停/繼續；0～8 切換速度（0 暫停、1×～128×）；WASD 或方向鍵平移；Q 開荒、E 道路；Esc 取消工具/關閉彈窗。" data-en="Keyboard: Space pauses/resumes; 0–8 change speed (0 pause, 1×–128×); WASD or arrow keys pan; Q clears, E roads; Esc cancels the tool or closes dialogs.">键盘：空格暂停/继续；0～8 切换速度（0 暂停、1×～128×）；WASD 或方向键平移；Q 开荒、E 道路；Esc 取消工具/关闭弹窗。</li>
+      </ul>
+      <h3 data-zh="手机与平板网页版" data-zh-tw="手機與平板網頁版" data-en="Phone &amp; tablet (web)">手机与平板网页版</h3>
+      <ul>
+        <li data-zh="顶栏「工具」打开左侧工具栏、「面板」打开右侧城市面板；点抽屉里的「关闭 ×」或遮罩即可收起，选完工具会自动收起工具栏。" data-zh-tw="頂欄「工具」開啟左側工具欄、「面板」開啟右側城市面板；點抽屜裡的「關閉 ×」或遮罩即可收起，選完工具會自動收起工具欄。" data-en="Use the top-bar Tools button to open the left toolbar and Panel to open the city panel; close them with the × button or the mask, and the toolbar closes automatically after you pick a tool.">顶栏「工具」打开左侧工具栏、「面板」打开右侧城市面板；点抽屉里的「关闭 ×」或遮罩即可收起，选完工具会自动收起工具栏。</li>
+        <li data-zh="单指拖动：查看工具下平移视角，其他工具下拖刷地块；轻触：选中地块或放置建筑；双指：捏合缩放并同时平移。" data-zh-tw="單指拖動：查看工具下平移視角，其他工具下拖刷地塊；輕觸：選中地塊或放置建築；雙指：捏合縮放並同時平移。" data-en="One finger drag pans the camera with the inspect tool, or paints with other tools; tap selects a tile or places a building; two fingers pinch to zoom and pan together.">单指拖动：查看工具下平移视角，其他工具下拖刷地块；轻触：选中地块或放置建筑；双指：捏合缩放并同时平移。</li>
+        <li data-zh="窄屏下顶栏折成两行：第一行是金库/人口和工具、面板、存档、菜单，第二行是日期、时钟和速度按钮；底部图层条可横向滑动。" data-zh-tw="窄螢幕下頂欄折成兩行：第一行是金庫/人口和工具、面板、存檔、選單，第二行是日期、時鐘和速度按鈕；底部圖層條可橫向滑動。" data-en="On narrow screens the top bar wraps into two rows: treasury/population plus Tools, Panel, Save and Menu on the first row; date, clock and speed buttons on the second. The layer bar scrolls horizontally.">窄屏下顶栏折成两行：第一行是金库/人口和工具、面板、存档、菜单，第二行是日期、时钟和速度按钮；底部图层条可横向滑动。</li>
+      </ul>
+      <h3 data-zh="微信小游戏" data-zh-tw="微信小遊戲" data-en="WeChat mini game">微信小游戏</h3>
+      <p data-zh="小游戏使用 Canvas 触屏 UI：底部是查看/开荒/道路/填海/拆除/更多，以及住宅/商业/工业循环按钮；右下角「账单」「存档」；「更多」抽屉里放矿井、旅游区、旅游建筑、农场/工厂和贷款。" data-zh-tw="小遊戲使用 Canvas 觸屏 UI：底部是查看/開荒/道路/填海/拆除/更多，以及住宅/商業/工業循環按鈕；右下角「帳單」「存檔」；「更多」抽屜裡放礦井、旅遊區、旅遊建築、農場/工廠和貸款。" data-en="The mini game uses a Canvas touch UI: bottom row has Inspect, Clear, Road, Reclaim, Demolish and More plus cycling Housing/Commercial/Industry buttons; Bill and Save sit at bottom right; More holds mines, tourism zones, tourist buildings, farms/factories and loans.">小游戏使用 Canvas 触屏 UI：底部是查看/开荒/道路/填海/拆除/更多，以及住宅/商业/工业循环按钮；右下角「账单」「存档」；「更多」抽屉里放矿井、旅游区、旅游建筑、农场/工厂和贷款。</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="g-sec" id="land">
+      <h2 data-zh="3. 地形、开荒与填海" data-zh-tw="3. 地形、開荒與填海" data-en="3. Land, clearing &amp; reclaiming">3. 地形、开荒与填海</h2>
+      <p data-zh="全图原本是自然的陆地与海洋，没有任何规划区。修路和盖楼之前必须先「开荒」清出地块；不同地形开荒费不同，海面不能开荒或建造，只能填海造陆。" data-zh-tw="全圖原本是自然的陸地與海洋，沒有任何規劃區。修路和蓋樓之前必須先「開荒」清出地塊；不同地形開荒費不同，海面不能開荒或建造，只能填海造陸。" data-en="The map is natural land and sea with no pre-zoned districts. Roads and buildings require a cleared tile first; clearing costs vary by terrain. Sea tiles cannot be cleared or built on — only reclaimed.">全图原本是自然的陆地与海洋，没有任何规划区。修路和盖楼之前必须先「开荒」清出地块；不同地形开荒费不同，海面不能开荒或建造，只能填海造陆。</p>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="地形" data-zh-tw="地形" data-en="Terrain">地形</th><th data-zh="开荒费" data-zh-tw="開荒費" data-en="Clear cost">开荒费</th><th data-zh="说明" data-zh-tw="說明" data-en="Notes">说明</th></tr>
+        <tr><td data-zh="草地" data-zh-tw="草地" data-en="Grass">草地</td><td class="num">¥220</td><td data-zh="最常见的平地" data-zh-tw="最常見的平地" data-en="Most common flat land">最常见的平地</td></tr>
+        <tr><td data-zh="沙滩" data-zh-tw="沙灘" data-en="Beach">沙滩</td><td class="num">¥180</td><td data-zh="最便宜；地价 +4，临海另有 +16" data-zh-tw="最便宜；地價 +4，臨海另有 +16" data-en="Cheapest; +4 land value, plus +16 for being coastal">最便宜；地价 +4，临海另有 +16</td></tr>
+        <tr><td data-zh="林地" data-zh-tw="林地" data-en="Forest">林地</td><td class="num">¥620</td><td data-zh="砍伐后绿地率下降" data-zh-tw="砍伐後綠地率下降" data-en="Clearing reduces green cover">砍伐后绿地率下降</td></tr>
+        <tr><td data-zh="缓丘" data-zh-tw="緩丘" data-en="Hill">缓丘</td><td class="num">¥880</td><td data-zh="需要平整，开荒最贵" data-zh-tw="需要平整，開荒最貴" data-en="Needs leveling, most expensive">需要平整，开荒最贵</td></tr>
+        <tr><td data-zh="填海地" data-zh-tw="填海地" data-en="Reclaimed land">填海地</td><td class="num">¥0</td><td data-zh="已经平整，可直接修路盖楼" data-zh-tw="已經平整，可直接修路蓋樓" data-en="Already level; build directly">已经平整，可直接修路盖楼</td></tr>
+      </table></div>
+      <ul>
+        <li data-zh="<strong>填海造陆</strong>：只能填紧邻已有陆地的海格；造价按原始离岸深度计算：¥800 起，每深一格 +¥700，深度 6 格及以上封顶 ¥5,000。" data-zh-tw="<strong>填海造陸</strong>：只能填緊鄰已有陸地的海格；造價按原始離岸深度計算：¥800 起，每深一格 +¥700，深度 6 格及以上封頂 ¥5,000。" data-en="<strong>Reclaiming land</strong>: only sea tiles touching existing land. Cost is based on original offshore depth: ¥800 for the first ring, +¥700 per tile deeper, capped at ¥5,000 from depth 6."><strong>填海造陆</strong>：只能填紧邻已有陆地的海格；造价按原始离岸深度计算：¥800 起，每深一格 +¥700，深度 6 格及以上封顶 ¥5,000。</li>
+        <li data-zh="填海地已经开垦，可以直接修路、盖楼；沿填出的栈桥继续外扩，不会因为当前海岸线变近而变便宜（始终按原始深度计价）。" data-zh-tw="填海地已經開墾，可以直接修路、蓋樓；沿填出的棧橋繼續外擴，不會因為目前海岸線變近而變便宜（始終按原始深度計價）。" data-en="Reclaimed tiles are already cleared and can take roads or buildings immediately. Extending a pier does not get cheaper as the shoreline moves out — pricing always uses the original depth.">填海地已经开垦，可以直接修路、盖楼；沿填出的栈桥继续外扩，不会因为当前海岸线变近而变便宜（始终按原始深度计价）。</li>
+        <li data-zh="拆除建筑或道路返还 40% 造价；市政厅不可拆除；拆除旅游区只是取消地块标记，不退款。" data-zh-tw="拆除建築或道路返還 40% 造價；市政廳不可拆除；拆除旅遊區只是取消地塊標記，不退費。" data-en="Demolishing buildings or roads refunds 40% of cost; the city hall cannot be demolished; demolishing a tourism zone just removes the marker with no refund.">拆除建筑或道路返还 40% 造价；市政厅不可拆除；拆除旅游区只是取消地块标记，不退款。</li>
+      </ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="g-sec" id="services">
+      <h2 data-zh="4. 道路与公共服务" data-zh-tw="4. 道路與公共服務" data-en="4. Roads &amp; public services">4. 道路与公共服务</h2>
+      <ul>
+        <li data-zh="道路造价 ¥400/格，维护 ¥5/月/格；道路必须连到市政厅才算「已连通」。私营建筑（住宅、商业、工厂、矿井、旅游）要运转，必须同时满足：紧邻已连通道路、通电、通水。" data-zh-tw="道路造價 ¥400/格，維護 ¥5/月/格；道路必須連到市政廳才算「已連通」。私營建築（住宅、商業、工廠、礦井、旅遊）要運轉，必須同時滿足：緊鄰已連通道路、通電、通水。" data-en="Roads cost ¥400 per tile and ¥5/month upkeep; they must connect back to the city hall to count as connected. Private buildings (housing, shops, factories, mines, tourism) need all three to operate: an adjacent connected road, power and water.">道路造价 ¥400/格，维护 ¥5/月/格；道路必须连到市政厅才算「已连通」。私营建筑（住宅、商业、工厂、矿井、旅游）要运转，必须同时满足：紧邻已连通道路、通电、通水。</li>
+        <li data-zh="公共设施有圆形覆盖半径，并且会顺着与它相连的连通道路继续延伸约半径的 1.6 倍（美术馆覆写为 10 格）；沿途道路和两侧地块都算覆盖。设施本身也需要紧邻连通道路才能生效。" data-zh-tw="公共設施有圓形覆蓋半徑，並且會順著與它相連的連通道路繼續延伸約半徑的 1.6 倍（美術館覆寫為 10 格）；沿途道路和兩側地塊都算覆蓋。設施本身也需要緊鄰連通道路才能生效。" data-en="Public facilities cover a circular radius and extend along connected roads for about 1.6× their radius (the art museum overrides this to 10 tiles); roads and both sides of the road count as covered. Facilities themselves also need an adjacent connected road to work.">公共设施有圆形覆盖半径，并且会顺着与它相连的连通道路继续延伸约半径的 1.6 倍（美术馆覆写为 10 格）；沿途道路和两侧地块都算覆盖。设施本身也需要紧邻连通道路才能生效。</li>
+        <li data-zh="九类服务：供水、供电、治安、消防、教育、医疗、文化、绿地、环卫。侧栏会显示每类服务的覆盖率；覆盖率低会影响满意度与人口流入。" data-zh-tw="九類服務：供水、供電、治安、消防、教育、醫療、文化、綠地、環衛。側欄會顯示每類服務的覆蓋率；覆蓋率低會影響滿意度與人口流入。" data-en="Nine services: water, power, police, fire, school, health, culture, park and waste. The side panel shows coverage for each; low coverage hurts satisfaction and population growth.">九类服务：供水、供电、治安、消防、教育、医疗、文化、绿地、环卫。侧栏会显示每类服务的覆盖率；覆盖率低会影响满意度与人口流入。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="设施" data-zh-tw="設施" data-en="Facility">设施</th><th data-zh="造价" data-zh-tw="造價" data-en="Cost">造价</th><th data-zh="维护/月" data-zh-tw="維護/月" data-en="Upkeep/mo">维护/月</th><th data-zh="服务" data-zh-tw="服務" data-en="Service">服务</th><th data-zh="半径" data-zh-tw="半徑" data-en="Radius">半径</th></tr>
+        <tr><td data-zh="风力发电机" data-zh-tw="風力發電機" data-en="Wind turbine">风力发电机</td><td class="num">¥6,000</td><td class="num">¥90</td><td data-zh="供电" data-zh-tw="供電" data-en="Power">供电</td><td class="num">5</td></tr>
+        <tr><td data-zh="变电站" data-zh-tw="變電站" data-en="Substation">变电站</td><td class="num">¥7,000</td><td class="num">¥130</td><td data-zh="供电" data-zh-tw="供電" data-en="Power">供电</td><td class="num">6</td></tr>
+        <tr><td data-zh="燃气发电厂" data-zh-tw="燃氣發電廠" data-en="Gas power plant">燃气发电厂</td><td class="num">¥18,000</td><td class="num">¥260</td><td data-zh="供电" data-zh-tw="供電" data-en="Power">供电</td><td class="num">8</td></tr>
+        <tr><td data-zh="小型水站" data-zh-tw="小型水站" data-en="Small water station">小型水站</td><td class="num">¥5,000</td><td class="num">¥90</td><td data-zh="供水" data-zh-tw="供水" data-en="Water">供水</td><td class="num">5</td></tr>
+        <tr><td data-zh="高位水塔" data-zh-tw="高位水塔" data-en="Water tower">高位水塔</td><td class="num">¥6,500</td><td class="num">¥120</td><td data-zh="供水" data-zh-tw="供水" data-en="Water">供水</td><td class="num">6</td></tr>
+        <tr><td data-zh="自来水厂" data-zh-tw="自來水廠" data-en="Waterworks">自来水厂</td><td class="num">¥12,000</td><td class="num">¥220</td><td data-zh="供水" data-zh-tw="供水" data-en="Water">供水</td><td class="num">8</td></tr>
+        <tr><td data-zh="派出所" data-zh-tw="派出所" data-en="Police station">派出所</td><td class="num">¥8,000</td><td class="num">¥120</td><td data-zh="治安" data-zh-tw="治安" data-en="Police">治安</td><td class="num">4</td></tr>
+        <tr><td data-zh="消防站" data-zh-tw="消防站" data-en="Fire station">消防站</td><td class="num">¥8,000</td><td class="num">¥120</td><td data-zh="消防" data-zh-tw="消防" data-en="Fire">消防</td><td class="num">4</td></tr>
+        <tr><td data-zh="小学" data-zh-tw="小學" data-en="Primary school">小学</td><td class="num">¥12,000</td><td class="num">¥200</td><td data-zh="教育" data-zh-tw="教育" data-en="School">教育</td><td class="num">5</td></tr>
+        <tr><td data-zh="中学" data-zh-tw="中學" data-en="Middle school">中学</td><td class="num">¥22,000</td><td class="num">¥340</td><td data-zh="教育" data-zh-tw="教育" data-en="School">教育</td><td class="num">7</td></tr>
+        <tr><td data-zh="图书馆" data-zh-tw="圖書館" data-en="Library">图书馆</td><td class="num">¥14,000</td><td class="num">¥220</td><td data-zh="教育" data-zh-tw="教育" data-en="School">教育</td><td class="num">6</td></tr>
+        <tr><td data-zh="社区诊所" data-zh-tw="社區診所" data-en="Clinic">社区诊所</td><td class="num">¥9,000</td><td class="num">¥160</td><td data-zh="医疗" data-zh-tw="醫療" data-en="Health">医疗</td><td class="num">4</td></tr>
+        <tr><td data-zh="综合医院" data-zh-tw="綜合醫院" data-en="Hospital">综合医院</td><td class="num">¥26,000</td><td class="num">¥420</td><td data-zh="医疗" data-zh-tw="醫療" data-en="Health">医疗</td><td class="num">7</td></tr>
+        <tr><td data-zh="美术馆" data-zh-tw="美術館" data-en="Art museum">美术馆</td><td class="num">¥18,000</td><td class="num">¥260</td><td data-zh="文化" data-zh-tw="文化" data-en="Culture">文化</td><td class="num">6</td></tr>
+        <tr><td data-zh="体育场" data-zh-tw="體育場" data-en="Stadium">体育场</td><td class="num">¥30,000</td><td class="num">¥480</td><td data-zh="文化" data-zh-tw="文化" data-en="Culture">文化</td><td class="num">8</td></tr>
+        <tr><td data-zh="街心公园" data-zh-tw="街心公園" data-en="Pocket park">街心公园</td><td class="num">¥3,000</td><td class="num">¥40</td><td data-zh="绿地" data-zh-tw="綠地" data-en="Park">绿地</td><td class="num">4</td></tr>
+        <tr><td data-zh="社区服务中心" data-zh-tw="社區服務中心" data-en="Community centre">社区服务中心</td><td class="num">¥5,500</td><td class="num">¥80</td><td data-zh="绿地" data-zh-tw="綠地" data-en="Park">绿地</td><td class="num">5</td></tr>
+        <tr><td data-zh="中央公园" data-zh-tw="中央公園" data-en="Central park">中央公园</td><td class="num">¥9,000</td><td class="num">¥100</td><td data-zh="绿地" data-zh-tw="綠地" data-en="Park">绿地</td><td class="num">7</td></tr>
+        <tr><td data-zh="垃圾转运站" data-zh-tw="垃圾轉運站" data-en="Waste transfer station">垃圾转运站</td><td class="num">¥8,000</td><td class="num">¥160</td><td data-zh="环卫" data-zh-tw="環衛" data-en="Waste">环卫</td><td class="num">5</td></tr>
+        <tr><td data-zh="垃圾处理厂" data-zh-tw="垃圾處理廠" data-en="Waste plant">垃圾处理厂</td><td class="num">¥16,000</td><td class="num">¥280</td><td data-zh="环卫" data-zh-tw="環衛" data-en="Waste">环卫</td><td class="num">7</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="g-sec" id="housing">
+      <h2 data-zh="5. 住宅与商业" data-zh-tw="5. 住宅與商業" data-en="5. Housing &amp; shops">5. 住宅与商业</h2>
+      <p data-zh="住宅提供居住容量（人口上限），商业提供岗位和岗位税。住宅和商业不需要原料，只要道路、通电、通水就能运转。" data-zh-tw="住宅提供居住容量（人口上限），商業提供崗位和崗位稅。住宅和商業不需要原料，只要道路、通電、通水就能運轉。" data-en="Housing provides capacity (population cap); shops provide jobs and job tax. Neither needs raw materials — a connected road, power and water are enough.">住宅提供居住容量（人口上限），商业提供岗位和岗位税。住宅和商业不需要原料，只要道路、通电、通水就能运转。</p>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="建筑" data-zh-tw="建築" data-en="Building">建筑</th><th data-zh="类别" data-zh-tw="類別" data-en="Type">类别</th><th data-zh="造价" data-zh-tw="造價" data-en="Cost">造价</th><th data-zh="容量 / 岗位" data-zh-tw="容量 / 崗位" data-en="Capacity / jobs">容量 / 岗位</th></tr>
+        <tr><td data-zh="低层住宅楼" data-zh-tw="低層住宅樓" data-en="Low-rise flats">低层住宅楼</td><td data-zh="住宅" data-zh-tw="住宅" data-en="Housing">住宅</td><td class="num">¥800</td><td class="num" data-zh="12 户" data-zh-tw="12 戶" data-en="12 homes">12 户</td></tr>
+        <tr><td data-zh="多层公寓" data-zh-tw="多層公寓" data-en="Mid-rise apartments">多层公寓</td><td data-zh="住宅" data-zh-tw="住宅" data-en="Housing">住宅</td><td class="num">¥2,400</td><td class="num" data-zh="36 户" data-zh-tw="36 戶" data-en="36 homes">36 户</td></tr>
+        <tr><td data-zh="高层住宅" data-zh-tw="高層住宅" data-en="High-rise towers">高层住宅</td><td data-zh="住宅" data-zh-tw="住宅" data-en="Housing">住宅</td><td class="num">¥6,000</td><td class="num" data-zh="90 户" data-zh-tw="90 戶" data-en="90 homes">90 户</td></tr>
+        <tr><td data-zh="临街商铺" data-zh-tw="臨街商鋪" data-en="Street shops">临街商铺</td><td data-zh="商业" data-zh-tw="商業" data-en="Commercial">商业</td><td class="num">¥1,000</td><td class="num" data-zh="7 岗" data-zh-tw="7 崗" data-en="7 jobs">7 岗</td></tr>
+        <tr><td data-zh="小型超市" data-zh-tw="小型超市" data-en="Mini market">小型超市</td><td data-zh="商业" data-zh-tw="商業" data-en="Commercial">商业</td><td class="num">¥3,000</td><td class="num" data-zh="18 岗" data-zh-tw="18 崗" data-en="18 jobs">18 岗</td></tr>
+        <tr><td data-zh="大型综合体" data-zh-tw="大型綜合體" data-en="Shopping complex">大型综合体</td><td data-zh="商业" data-zh-tw="商業" data-en="Commercial">商业</td><td class="num">¥8,000</td><td class="num" data-zh="48 岗" data-zh-tw="48 崗" data-en="48 jobs">48 岗</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="g-sec" id="mine">
+      <h2 data-zh="6. 矿井与矿脉" data-zh-tw="6. 礦井與礦脈" data-en="6. Mines &amp; ore veins">6. 矿井与矿脉</h2>
+      <ul>
+        <li data-zh="<strong>盲建</strong>：任意开荒后的陆地都能建「矿井」（¥4,500，16 岗，维护 ¥120/月，污染 +8），地表地形不区分矿种。" data-zh-tw="<strong>盲建</strong>：任意開荒後的陸地都能建「礦井」（¥4,500，16 崗，維護 ¥120/月，污染 +8），地表地形不區分礦種。" data-en="<strong>Blind build</strong>: a Mine (¥4,500, 16 jobs, ¥120/mo upkeep, +8 pollution) can go on any cleared land — terrain does not hint at ore types."><strong>盲建</strong>：任意开荒后的陆地都能建「矿井」（¥4,500，16 岗，维护 ¥120/月，污染 +8），地表地形不区分矿种。</li>
+        <li data-zh="<strong>七种矿脉各自独立随机</strong>：每座矿井建好时按权重各自随机出现石矿、地下水、煤矿、铁矿、铜矿、石油、金矿，1～7 种不等（平均约 4 种，七种全有也可能出现）。" data-zh-tw="<strong>七種礦脈各自獨立隨機</strong>：每座礦井建好時按權重各自隨機出現石礦、地下水、煤礦、鐵礦、銅礦、石油、金礦，1～7 種不等（平均約 4 種，七種全有也可能出現）。" data-en="<strong>Seven independent ore rolls</strong>: each mine rolls for stone, groundwater, coal, iron, copper, oil and gold by weight — 1 to 7 types can appear (about 4 on average; all seven is possible)."><strong>七种矿脉各自独立随机</strong>：每座矿井建好时按权重各自随机出现石矿、地下水、煤矿、铁矿、铜矿、石油、金矿，1～7 种不等（平均约 4 种，七种全有也可能出现）。</li>
+        <li data-zh="<strong>储量未知</strong>：每种矿的储量在各自区间内按种子和坐标随机确定，游戏里永远不显示具体数字；同一种子同一地块结果固定。" data-zh-tw="<strong>儲量未知</strong>：每種礦的儲量在各自區間內按種子和座標隨機確定，遊戲裡永遠不顯示具體數字；同一種子同一地塊結果固定。" data-en="<strong>Hidden reserves</strong>: each ore's reserve is rolled within its range from the seed and tile coordinates and is never shown; the same seed and tile always give the same result."><strong>储量未知</strong>：每种矿的储量在各自区间内按种子和坐标随机确定，游戏里永远不显示具体数字；同一种子同一地块结果固定。</li>
+        <li data-zh="<strong>同时开采</strong>：矿井里所有矿脉每天同时开采，每种产量有 ±10% 的确定性波动；全部矿脉挖完才算枯竭。地块详情会区分「储量未知」与「已枯竭」的矿种。" data-zh-tw="<strong>同時開採</strong>：礦井裡所有礦脈每天同時開採，每種產量有 ±10% 的確定性波動；全部礦脈挖完才算枯竭。地塊詳情會區分「儲量未知」與「已枯竭」的礦種。" data-en="<strong>Mined together</strong>: all veins in a mine are extracted each day with a ±10% deterministic daily swing; the mine is exhausted only when every vein is depleted. The tile card lists remaining ores (reserve unknown) and depleted ores separately."><strong>同时开采</strong>：矿井里所有矿脉每天同时开采，每种产量有 ±10% 的确定性波动；全部矿脉挖完才算枯竭。地块详情会区分「储量未知」与「已枯竭」的矿种。</li>
+        <li data-zh="<strong>地下水</strong>：挖到地下水的矿井不产生现金收入，但会像水站一样提供供水覆盖（半径 5，沿路 8 格）；含地下水的矿井不会因为地下水枯竭。" data-zh-tw="<strong>地下水</strong>：挖到地下水的礦井不產生現金收入，但會像水站一樣提供供水覆蓋（半徑 5，沿路 8 格）；含地下水的礦井不會因為地下水枯竭。" data-en="<strong>Groundwater</strong>: a mine with groundwater earns no cash from it, but acts as a water source (radius 5, 8 tiles along roads); groundwater never depletes."><strong>地下水</strong>：挖到地下水的矿井不产生现金收入，但会像水站一样提供供水覆盖（半径 5，沿路 8 格）；含地下水的矿井不会因为地下水枯竭。</li>
+        <li data-zh="<strong>旧存档兼容</strong>：旧版单矿种矿井载入时会按新规则重抽为多矿种。" data-zh-tw="<strong>舊存檔相容</strong>：舊版單礦種礦井載入時會按新規則重抽為多礦種。" data-en="<strong>Old saves</strong>: legacy single-ore mines are re-rolled into multi-ore deposits when loaded."><strong>旧存档兼容</strong>：旧版单矿种矿井载入时会按新规则重抽为多矿种。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="矿种" data-zh-tw="礦種" data-en="Ore">矿种</th><th data-zh="日产" data-zh-tw="日產" data-en="Per day">日产</th><th data-zh="卖出价" data-zh-tw="賣出價" data-en="Sell price">卖出价</th><th data-zh="外购价" data-zh-tw="外購價" data-en="Buy price">外购价</th><th data-zh="储量区间" data-zh-tw="儲量區間" data-en="Reserve range">储量区间</th></tr>
+        <tr><td data-zh="石矿" data-zh-tw="石礦" data-en="Stone">石矿</td><td class="num">1.6</td><td class="num">¥60</td><td class="num">¥80</td><td class="num">120～320</td></tr>
+        <tr><td data-zh="地下水" data-zh-tw="地下水" data-en="Groundwater">地下水</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">200～600</td></tr>
+        <tr><td data-zh="煤矿" data-zh-tw="煤礦" data-en="Coal">煤矿</td><td class="num">1.2</td><td class="num">¥90</td><td class="num">¥120</td><td class="num">100～280</td></tr>
+        <tr><td data-zh="铁矿" data-zh-tw="鐵礦" data-en="Iron">铁矿</td><td class="num">1.0</td><td class="num">¥140</td><td class="num">¥180</td><td class="num">90～240</td></tr>
+        <tr><td data-zh="铜矿" data-zh-tw="銅礦" data-en="Copper">铜矿</td><td class="num">0.9</td><td class="num">¥170</td><td class="num">¥220</td><td class="num">80～200</td></tr>
+        <tr><td data-zh="石油" data-zh-tw="石油" data-en="Oil">石油</td><td class="num">0.8</td><td class="num">¥180</td><td class="num">¥240</td><td class="num">70～180</td></tr>
+        <tr><td data-zh="金矿" data-zh-tw="金礦" data-en="Gold">金矿</td><td class="num">0.35</td><td class="num">¥1,200</td><td class="num">¥1,500</td><td class="num">40～110</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="g-sec" id="industry">
+      <h2 data-zh="7. 农场与分类工厂" data-zh-tw="7. 農場與分類工廠" data-en="7. Farms &amp; factories">7. 农场与分类工厂</h2>
+      <p data-zh="工厂每天把原料加工成货物：先用当天库存（矿井/农场/上游工厂的产出），不够的按外购价从市场买入（物流仓库 4 格内的工厂外购打 9 折）；成品和剩余原料当天全部按卖出价卖掉。每天结算顺序是先跑无原料工厂（农场），再跑消耗原料的工厂，所以本地原料当天可用。" data-zh-tw="工廠每天把原料加工成貨物：先用當天庫存（礦井/農場/上游工廠的產出），不夠的按外購價從市場買入（物流倉庫 4 格內的工廠外購打 9 折）；成品和剩餘原料當天全部按賣出價賣掉。每天結算順序是先跑無原料工廠（農場），再跑消耗原料的工廠，所以本地原料當天可用。" data-en="Each day factories turn inputs into goods: they use today's stock first (from mines, farms and upstream factories) and buy any shortfall at the buy price (factories within 4 tiles of a warehouse get 10% off); all outputs and leftover stock are sold at the sell price. Raw producers (farms) run before input-consuming factories, so local materials are available the same day.">工厂每天把原料加工成货物：先用当天库存（矿井/农场/上游工厂的产出），不够的按外购价从市场买入（物流仓库 4 格内的工厂外购打 9 折）；成品和剩余原料当天全部按卖出价卖掉。每天结算顺序是先跑无原料工厂（农场），再跑消耗原料的工厂，所以本地原料当天可用。</p>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="建筑" data-zh-tw="建築" data-en="Building">建筑</th><th data-zh="造价" data-zh-tw="造價" data-en="Cost">造价</th><th data-zh="维护/月" data-zh-tw="維護/月" data-en="Upkeep/mo">维护/月</th><th data-zh="岗位" data-zh-tw="崗位" data-en="Jobs">岗位</th><th data-zh="污染" data-zh-tw="污染" data-en="Pollution">污染</th><th data-zh="每日消耗 → 产出" data-zh-tw="每日消耗 → 產出" data-en="Inputs/day → outputs/day">每日消耗 → 产出</th></tr>
+        <tr><td data-zh="农场" data-zh-tw="農場" data-en="Farm">农场</td><td class="num">¥7,000</td><td class="num">¥120</td><td class="num">14</td><td class="num">+2</td><td data-zh="无 → 粮食 1 + 棉花 1（±10% 波动）" data-zh-tw="無 → 糧食 1 + 棉花 1（±10% 波動）" data-en="None → grain 1 + cotton 1 (±10%)">无 → 粮食 1 + 棉花 1（±10% 波动）</td></tr>
+        <tr><td data-zh="食品厂" data-zh-tw="食品廠" data-en="Food plant">食品厂</td><td class="num">¥9,000</td><td class="num">¥140</td><td class="num">16</td><td class="num">+4</td><td data-zh="粮食 1 → 食品 0.8" data-zh-tw="糧食 1 → 食品 0.8" data-en="Grain 1 → food 0.8">粮食 1 → 食品 0.8</td></tr>
+        <tr><td data-zh="纺织厂" data-zh-tw="紡織廠" data-en="Textile mill">纺织厂</td><td class="num">¥10,000</td><td class="num">¥160</td><td class="num">22</td><td class="num">+5</td><td data-zh="棉花 1 → 纺织品 0.8" data-zh-tw="棉花 1 → 紡織品 0.8" data-en="Cotton 1 → textiles 0.8">棉花 1 → 纺织品 0.8</td></tr>
+        <tr><td data-zh="炼钢厂" data-zh-tw="煉鋼廠" data-en="Steel mill">炼钢厂</td><td class="num">¥12,000</td><td class="num">¥260</td><td class="num">40</td><td class="num">+18</td><td data-zh="铁 2 + 煤 1 → 钢材 1.5" data-zh-tw="鐵 2 + 煤 1 → 鋼材 1.5" data-en="Iron 2 + coal 1 → steel 1.5">铁 2 + 煤 1 → 钢材 1.5</td></tr>
+        <tr><td data-zh="炼铜厂" data-zh-tw="煉銅廠" data-en="Copper smelter">炼铜厂</td><td class="num">¥9,000</td><td class="num">¥180</td><td class="num">28</td><td class="num">+12</td><td data-zh="铜矿 1.5 → 铜材 1.2" data-zh-tw="銅礦 1.5 → 銅材 1.2" data-en="Copper ore 1.5 → copper goods 1.2">铜矿 1.5 → 铜材 1.2</td></tr>
+        <tr><td data-zh="炼油厂" data-zh-tw="煉油廠" data-en="Refinery">炼油厂</td><td class="num">¥14,000</td><td class="num">¥300</td><td class="num">36</td><td class="num">+20</td><td data-zh="石油 2 → 燃油 1.6" data-zh-tw="石油 2 → 燃油 1.6" data-en="Oil 2 → fuel 1.6">石油 2 → 燃油 1.6</td></tr>
+        <tr><td data-zh="建材厂" data-zh-tw="建材廠" data-en="Materials plant">建材厂</td><td class="num">¥6,000</td><td class="num">¥110</td><td class="num">18</td><td class="num">+8</td><td data-zh="石矿 2 → 建材 1.8" data-zh-tw="石礦 2 → 建材 1.8" data-en="Stone 2 → materials 1.8">石矿 2 → 建材 1.8</td></tr>
+        <tr><td data-zh="机械厂" data-zh-tw="機械廠" data-en="Machinery plant">机械厂</td><td class="num">¥16,000</td><td class="num">¥340</td><td class="num">48</td><td class="num">+14</td><td data-zh="钢材 1.5 → 机械 1" data-zh-tw="鋼材 1.5 → 機械 1" data-en="Steel 1.5 → machinery 1">钢材 1.5 → 机械 1</td></tr>
+        <tr><td data-zh="化工厂" data-zh-tw="化工廠" data-en="Chemical plant">化工厂</td><td class="num">¥11,000</td><td class="num">¥220</td><td class="num">30</td><td class="num">+24</td><td data-zh="石油 1 → 化工品 1.4" data-zh-tw="石油 1 → 化工品 1.4" data-en="Oil 1 → chemicals 1.4">石油 1 → 化工品 1.4</td></tr>
+        <tr><td data-zh="物流仓库" data-zh-tw="物流倉庫" data-en="Warehouse">物流仓库</td><td class="num">¥3,500</td><td class="num">¥70</td><td class="num">24</td><td class="num">+3</td><td data-zh="无产出；4 格内外购原料 9 折" data-zh-tw="無產出；4 格內外購原料 9 折" data-en="No output; 10% off bought inputs within 4 tiles">无产出；4 格内外购原料 9 折</td></tr>
+      </table></div>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="商品" data-zh-tw="商品" data-en="Good">商品</th><th data-zh="卖出价" data-zh-tw="賣出價" data-en="Sell price">卖出价</th><th data-zh="外购价" data-zh-tw="外購價" data-en="Buy price">外购价</th></tr>
+        <tr><td data-zh="粮食" data-zh-tw="糧食" data-en="Grain">粮食</td><td class="num">¥60</td><td class="num">¥80</td></tr>
+        <tr><td data-zh="棉花" data-zh-tw="棉花" data-en="Cotton">棉花</td><td class="num">¥70</td><td class="num">¥90</td></tr>
+        <tr><td data-zh="食品" data-zh-tw="食品" data-en="Food">食品</td><td class="num">¥130</td><td class="num">¥160</td></tr>
+        <tr><td data-zh="纺织品" data-zh-tw="紡織品" data-en="Textiles">纺织品</td><td class="num">¥150</td><td class="num">¥180</td></tr>
+        <tr><td data-zh="建材" data-zh-tw="建材" data-en="Materials">建材</td><td class="num">¥150</td><td class="num">¥190</td></tr>
+        <tr><td data-zh="铜材" data-zh-tw="銅材" data-en="Copper goods">铜材</td><td class="num">¥380</td><td class="num">¥460</td></tr>
+        <tr><td data-zh="钢材" data-zh-tw="鋼材" data-en="Steel">钢材</td><td class="num">¥420</td><td class="num">¥520</td></tr>
+        <tr><td data-zh="燃油" data-zh-tw="燃油" data-en="Fuel">燃油</td><td class="num">¥420</td><td class="num">¥520</td></tr>
+        <tr><td data-zh="化工品" data-zh-tw="化工品" data-en="Chemicals">化工品</td><td class="num">¥360</td><td class="num">¥440</td></tr>
+        <tr><td data-zh="机械" data-zh-tw="機械" data-en="Machinery">机械</td><td class="num">¥900</td><td class="num">¥1,100</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="g-sec" id="tourism">
+      <h2 data-zh="8. 旅游区" data-zh-tw="8. 旅遊區" data-en="8. Tourism">8. 旅游区</h2>
+      <ul>
+        <li data-zh="用「旅游区」工具免费划出地块（可拖刷）；旅游建筑只能建在旅游区内，海滨浴场和灯塔还要求地块临海。旅游区地块本身也可以先划再开荒。" data-zh-tw="用「旅遊區」工具免費劃出地塊（可拖刷）；旅遊建築只能建在旅遊區內，海濱浴場和燈塔還要求地塊臨海。旅遊區地塊本身也可以先劃再開荒。" data-en="Use the Tourism Zone tool to paint zones for free (drag to paint); tourist buildings must sit on a tourism zone, and the beach resort and lighthouse also need a coastal tile. You can zone first and clear later.">用「旅游区」工具免费划出地块（可拖刷）；旅游建筑只能建在旅游区内，海滨浴场和灯塔还要求地块临海。旅游区地块本身也可以先划再开荒。</li>
+        <li data-zh="<strong>景观分</strong>：每个旅游区地块基础 1 分，临海 +3、沙滩 +2、未开发的林地/缓丘 +2、有公园 +1、有文化覆盖 +2，污染每点 -0.15，单格 0～10 分；运营中的旅游建筑再额外加景观分。" data-zh-tw="<strong>景觀分</strong>：每個旅遊區地塊基礎 1 分，臨海 +3、沙灘 +2、未開發的林地/緩丘 +2、有公園 +1、有文化覆蓋 +2，污染每點 -0.15，單格 0～10 分；運營中的旅遊建築再額外加景觀分。" data-en="<strong>Scenic score</strong>: each tourism tile starts at 1, +3 coastal, +2 beach, +2 uncleared forest/hill, +1 park, +2 culture coverage, −0.15 per pollution point, clamped to 0–10; operating tourist buildings add their own scenic points."><strong>景观分</strong>：每个旅游区地块基础 1 分，临海 +3、沙滩 +2、未开发的林地/缓丘 +2、有公园 +1、有文化覆盖 +2，污染每点 -0.15，单格 0～10 分；运营中的旅游建筑再额外加景观分。</li>
+        <li data-zh="<strong>游客与收入</strong>：游客数 = min(接待容量, 向下取整(景观分 × 1.5 × 满意度系数))，满意度 80 时系数满；每位游客每天消费 ¥12，即每月约 ¥360。旅游收入计入月度财政。" data-zh-tw="<strong>遊客與收入</strong>：遊客人數 = min(接待容量, 向下取整(景觀分 × 1.5 × 滿意度係數))，滿意度 80 時係數滿；每位遊客每天消費 ¥12，即每月約 ¥360。旅遊收入計入月度財政。" data-en="<strong>Visitors &amp; income</strong>: visitors = min(capacity, floor(scenic × 1.5 × satisfaction factor)), full at satisfaction 80; each visitor spends ¥12/day, about ¥360/month. Tourism income is part of monthly finances."><strong>游客与收入</strong>：游客数 = min(接待容量, 向下取整(景观分 × 1.5 × 满意度系数))，满意度 80 时系数满；每位游客每天消费 ¥12，即每月约 ¥360。旅游收入计入月度财政。</li>
+        <li data-zh="景观分还会小幅提升满意度（最多 +5）。旅游建筑同样需要道路、通电、通水才运营。" data-zh-tw="景觀分還會小幅提升滿意度（最多 +5）。旅遊建築同樣需要道路、通電、通水才運營。" data-en="Scenic score also raises satisfaction slightly (up to +5). Tourist buildings still need road, power and water to operate.">景观分还会小幅提升满意度（最多 +5）。旅游建筑同样需要道路、通电、通水才运营。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="旅游建筑" data-zh-tw="旅遊建築" data-en="Tourist building">旅游建筑</th><th data-zh="造价" data-zh-tw="造價" data-en="Cost">造价</th><th data-zh="维护/月" data-zh-tw="維護/月" data-en="Upkeep/mo">维护/月</th><th data-zh="岗位" data-zh-tw="崗位" data-en="Jobs">岗位</th><th data-zh="景观分" data-zh-tw="景觀分" data-en="Scenic">景观分</th><th data-zh="接待容量" data-zh-tw="接待容量" data-en="Capacity">接待容量</th><th data-zh="条件" data-zh-tw="條件" data-en="Requirement">条件</th></tr>
+        <tr><td data-zh="观景台" data-zh-tw="觀景台" data-en="Lookout">观景台</td><td class="num">¥4,000</td><td class="num">¥60</td><td class="num">6</td><td class="num">+8</td><td class="num">—</td><td data-zh="旅游区内" data-zh-tw="旅遊區內" data-en="Tourism zone">旅游区内</td></tr>
+        <tr><td data-zh="灯塔" data-zh-tw="燈塔" data-en="Lighthouse">灯塔</td><td class="num">¥5,000</td><td class="num">¥50</td><td class="num">4</td><td class="num">+5</td><td class="num">—</td><td data-zh="旅游区内 + 临海" data-zh-tw="旅遊區內 + 臨海" data-en="Zone + coastal">旅游区内 + 临海</td></tr>
+        <tr><td data-zh="民宿" data-zh-tw="民宿" data-en="Guesthouse">民宿</td><td class="num">¥6,000</td><td class="num">¥80</td><td class="num">8</td><td class="num">+2</td><td class="num">25</td><td data-zh="旅游区内" data-zh-tw="旅遊區內" data-en="Tourism zone">旅游区内</td></tr>
+        <tr><td data-zh="海滨浴场" data-zh-tw="海濱浴場" data-en="Beach resort">海滨浴场</td><td class="num">¥8,000</td><td class="num">¥120</td><td class="num">14</td><td class="num">+6</td><td class="num">40</td><td data-zh="旅游区内 + 临海" data-zh-tw="旅遊區內 + 臨海" data-en="Zone + coastal">旅游区内 + 临海</td></tr>
+        <tr><td data-zh="度假酒店" data-zh-tw="度假酒店" data-en="Resort hotel">度假酒店</td><td class="num">¥18,000</td><td class="num">¥320</td><td class="num">40</td><td class="num">+3</td><td class="num">120</td><td data-zh="旅游区内" data-zh-tw="旅遊區內" data-en="Tourism zone">旅游区内</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="g-sec" id="loans">
+      <h2 data-zh="9. 市政贷款" data-zh-tw="9. 市政貸款" data-en="9. Municipal loans">9. 市政贷款</h2>
+      <ul>
+        <li data-zh="经营模式可在财政面板（或菜单、手机面板抽屉）打开「贷款 / 市政债券」；每 60 个游戏日刷新一批 3 档随机报价。" data-zh-tw="經營模式可在財政面板（或選單、手機面板抽屜）打開「貸款 / 市政債券」；每 60 個遊戲日刷新一批 3 檔隨機報價。" data-en="In manage mode, open Loans / municipal bonds from the finance panel (or the menu / mobile panel drawer); three random offers refresh every 60 game days.">经营模式可在财政面板（或菜单、手机面板抽屉）打开「贷款 / 市政债券」；每 60 个游戏日刷新一批 3 档随机报价。</li>
+        <li data-zh="<strong>授信额度</strong>：50,000 + 人口 × 1,500 + 满意度 × 800 + max(0, 月净额) × 10 − 已有贷款余额 × 0.5，上限 ¥500 万。三档报价分别约为额度的 50% / 75% / 100%。" data-zh-tw="<strong>授信額度</strong>：50,000 + 人口 × 1,500 + 滿意度 × 800 + max(0, 月淨額) × 10 − 已有貸款餘額 × 0.5，上限 ¥500 萬。三檔報價分別約為額度的 50% / 75% / 100%。" data-en="<strong>Credit limit</strong>: 50,000 + population × 1,500 + satisfaction × 800 + max(0, monthly net) × 10 − existing loan balance × 0.5, capped at ¥5,000,000. The three offers are roughly 50% / 75% / 100% of the limit."><strong>授信额度</strong>：50,000 + 人口 × 1,500 + 满意度 × 800 + max(0, 月净额) × 10 − 已有贷款余额 × 0.5，上限 ¥500 万。三档报价分别约为额度的 50% / 75% / 100%。</li>
+        <li data-zh="月利率 1.2%～2.8%，期限 12 / 24 / 36 个月；最多同时 3 笔。月供 = 本金 ÷ 期数 + 剩余本金 × 月利率，自动计入月结支出。" data-zh-tw="月利率 1.2%～2.8%，期限 12 / 24 / 36 個月；最多同時 3 筆。月供 = 本金 ÷ 期數 + 剩餘本金 × 月利率，自動計入月結支出。" data-en="Monthly rate 1.2%–2.8%, terms 12 / 24 / 36 months, up to 3 loans at once. Monthly payment = principal ÷ term + remaining × monthly rate, deducted in the monthly settlement.">月利率 1.2%～2.8%，期限 12 / 24 / 36 个月；最多同时 3 笔。月供 = 本金 ÷ 期数 + 剩余本金 × 月利率，自动计入月结支出。</li>
+        <li data-zh="可随时提前还清剩余本金，无违约金；金库为负时月结算违约，每次扣 8 点满意度并累计违约次数。沙盒模式不提供贷款。" data-zh-tw="可隨時提前還清剩餘本金，無違約金；金庫為負時月結算違約，每次扣 8 點滿意度並累計違約次數。沙盒模式不提供貸款。" data-en="You can repay the remaining principal early at any time with no penalty; ending a month with a negative treasury is a default: −8 satisfaction and the default counter increases. Sandbox mode has no loans.">可随时提前还清剩余本金，无违约金；金库为负时月结算违约，每次扣 8 点满意度并累计违约次数。沙盒模式不提供贷款。</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section class="g-sec" id="finance">
+      <h2 data-zh="10. 财政与完整账单" data-zh-tw="10. 財政與完整帳單" data-en="10. Finance &amp; full bill">10. 财政与完整账单</h2>
+      <ul>
+        <li data-zh="<strong>月收入</strong> = 人口税 + 岗位税 + 贸易净额（月化）+ 旅游收入。人口税 = 人口 × 90 × 税率 × (0.72 + 0.28 × 满意度/100)；岗位税 = 岗位 × 130 × 税率；默认税率 10%。" data-zh-tw="<strong>月收入</strong> = 人口稅 + 崗位稅 + 貿易淨額（月化）+ 旅遊收入。人口稅 = 人口 × 90 × 稅率 × (0.72 + 0.28 × 滿意度/100)；崗位稅 = 崗位 × 130 × 稅率；預設稅率 10%。" data-en="<strong>Monthly income</strong> = resident tax + job tax + trade net (×30) + tourism income. Resident tax = population × 90 × tax rate × (0.72 + 0.28 × satisfaction/100); job tax = jobs × 130 × tax rate; default tax rate is 10%."><strong>月收入</strong> = 人口税 + 岗位税 + 贸易净额（月化）+ 旅游收入。人口税 = 人口 × 90 × 税率 × (0.72 + 0.28 × 满意度/100)；岗位税 = 岗位 × 130 × 税率；默认税率 10%。</li>
+        <li data-zh="<strong>月支出</strong> = 道路维护（每格 ¥5）+ 运营中建筑维护 + 贷款月供。月净额 = 月收入 − 月支出；经营模式每天把月净额 ÷ 30 计入金库。" data-zh-tw="<strong>月支出</strong> = 道路維護（每格 ¥5）+ 運營中建築維護 + 貸款月供。月淨額 = 月收入 − 月支出；經營模式每天把月淨額 ÷ 30 計入金庫。" data-en="<strong>Monthly expenses</strong> = road upkeep (¥5/tile) + upkeep of operating buildings + loan payments. Monthly net = income − expenses; manage mode adds net ÷ 30 to the treasury each day."><strong>月支出</strong> = 道路维护（每格 ¥5）+ 运营中建筑维护 + 贷款月供。月净额 = 月收入 − 月支出；经营模式每天把月净额 ÷ 30 计入金库。</li>
+        <li data-zh="<strong>完整账单</strong>：网页端在财政卡片或菜单点「查看完整账单」；小游戏点右下角「账单」或「更多」抽屉。账单分收入明细、支出明细（含逐建筑维护构成）、本月结余、今日产业；收入/支出/维护/贷款月供按当前状态实时测算，贸易与今日开采/加工为当日快照。" data-zh-tw="<strong>完整帳單</strong>：網頁端在財政卡片或選單點「查看完整帳單」；小遊戲點右下角「帳單」或「更多」抽屜。帳單分收入明細、支出明細（含逐建築維護構成）、本月結餘、今日產業；收入/支出/維護/貸款月供按目前狀態即時測算，貿易與今日開採/加工為當日快照。" data-en="<strong>Full bill</strong>: on the web use View full bill on the finance card or in the menu; in the mini game tap Bill at bottom right or open More. It breaks down income, expenses (including upkeep per building type), balance and today's industry; income/expenses/upkeep/loan payments are calculated live, while trade and today's mining/processing are snapshots of the day."><strong>完整账单</strong>：网页端在财政卡片或菜单点「查看完整账单」；小游戏点右下角「账单」或「更多」抽屉。账单分收入明细、支出明细（含逐建筑维护构成）、本月结余、今日产业；收入/支出/维护/贷款月供按当前状态实时测算，贸易与今日开采/加工为当日快照。</li>
+        <li data-zh="财政卡片和完整账单还会显示：今日开采、今日加工、今日销售/外购、今日贸易净额、景观分/游客/接待、停摆建筑数量。" data-zh-tw="財政卡片和完整帳單還會顯示：今日開採、今日加工、今日銷售/外購、今日貿易淨額、景觀分/遊客/接待、停擺建築數量。" data-en="The finance card and full bill also show today's mining, processing, sales/purchases, trade net, scenic/visitors/capacity and the number of stalled buildings.">财政卡片和完整账单还会显示：今日开采、今日加工、今日销售/外购、今日贸易净额、景观分/游客/接待、停摆建筑数量。</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="g-sec" id="city">
+      <h2 data-zh="11. 城市运转规则" data-zh-tw="11. 城市運轉規則" data-en="11. How the city runs">11. 城市运转规则</h2>
+      <ul>
+        <li data-zh="<strong>人口与岗位</strong>：住宅提供容量，商业/工厂/矿井/旅游提供岗位；居民搬入需要有房也有工作，失业会压低满意度和人口流入。" data-zh-tw="<strong>人口與崗位</strong>：住宅提供容量，商業/工廠/礦井/旅遊提供崗位；居民搬入需要有房也有工作，失業會壓低滿意度和人口流入。" data-en="<strong>Population &amp; jobs</strong>: housing provides capacity; shops, factories, mines and tourism provide jobs. Residents need both a home and work; unemployment lowers satisfaction and slows population growth."><strong>人口与岗位</strong>：住宅提供容量，商业/工厂/矿井/旅游提供岗位；居民搬入需要有房也有工作，失业会压低满意度和人口流入。</li>
+        <li data-zh="<strong>满意度</strong>：受服务覆盖率、失业、污染、景观分等影响；满意度高会提升人口税并吸引人口，低于阈值会影响发展。" data-zh-tw="<strong>滿意度</strong>：受服務覆蓋率、失業、污染、景觀分等影響；滿意度高會提升人口稅並吸引人口，低於閾值會影響發展。" data-en="<strong>Satisfaction</strong>: driven by service coverage, unemployment, pollution and scenic score; higher satisfaction boosts resident tax and attracts people."><strong>满意度</strong>：受服务覆盖率、失业、污染、景观分等影响；满意度高会提升人口税并吸引人口，低于阈值会影响发展。</li>
+        <li data-zh="<strong>污染与绿地</strong>：工厂、矿井、发电厂等产生污染；公园与未砍伐林地提供绿地并吸附污染。污染会拉低地价和满意度。" data-zh-tw="<strong>污染與綠地</strong>：工廠、礦井、發電廠等產生污染；公園與未砍伐林地提供綠地並吸附污染。污染會拉低地價和滿意度。" data-en="<strong>Pollution &amp; green cover</strong>: factories, mines and power plants pollute; parks and standing forest add green cover and absorb pollution. Pollution lowers land value and satisfaction."><strong>污染与绿地</strong>：工厂、矿井、发电厂等产生污染；公园与未砍伐林地提供绿地并吸附污染。污染会拉低地价和满意度。</li>
+        <li data-zh="<strong>地价</strong>：受服务覆盖、污染、道路、临海（+16）与沙滩（+4）影响；地价影响住宅/商业表现与城市评分。" data-zh-tw="<strong>地價</strong>：受服務覆蓋、污染、道路、臨海（+16）與沙灘（+4）影響；地價影響住宅/商業表現與城市評分。" data-en="<strong>Land value</strong>: affected by service coverage, pollution, roads, coast (+16) and beach (+4); it influences housing/commercial performance and city score."><strong>地价</strong>：受服务覆盖、污染、道路、临海（+16）与沙滩（+4）影响；地价影响住宅/商业表现与城市评分。</li>
+        <li data-zh="<strong>停摆与荒废</strong>：缺水、缺电、无路接入的建筑会停摆（显示「!」），停摆期间不产出也不计维护；长期停摆会荒废拆除。" data-zh-tw="<strong>停擺與荒廢</strong>：缺水、缺電、無路接入的建築會停擺（顯示「!」），停擺期間不產出也不計維護；長期停擺會荒廢拆除。" data-en="<strong>Stalled &amp; decay</strong>: buildings without water, power or a connected road stall (shown with !), produce nothing and pay no upkeep while stalled; long-term stalls eventually decay and are removed."><strong>停摆与荒废</strong>：缺水、缺电、无路接入的建筑会停摆（显示「!」），停摆期间不产出也不计维护；长期停摆会荒废拆除。</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section class="g-sec" id="tables">
+      <h2 data-zh="12. 数值总表" data-zh-tw="12. 數值總表" data-en="12. Reference tables">12. 数值总表</h2>
+      <p data-zh="上面的各节已经列出住宅/商业、公共设施、矿井、农场/工厂、旅游建筑与商品价格；这里再补充几个常用口径：" data-zh-tw="上面的各節已經列出住宅/商業、公共設施、礦井、農場/工廠、旅遊建築與商品價格；這裡再補充幾個常用口徑：" data-en="The sections above already list housing/shops, public facilities, mines, farms/factories, tourist buildings and goods prices; a few extra reference figures:">上面的各节已经列出住宅/商业、公共设施、矿井、农场/工厂、旅游建筑与商品价格；这里再补充几个常用口径：</p>
+      <div class="table-wrap"><table>
+        <tr><th data-zh="项目" data-zh-tw="項目" data-en="Item">项目</th><th data-zh="数值" data-zh-tw="數值" data-en="Value">数值</th><th data-zh="说明" data-zh-tw="說明" data-en="Notes">说明</th></tr>
+        <tr><td data-zh="道路" data-zh-tw="道路" data-en="Road">道路</td><td class="num" data-zh="¥400 / ¥5 月" data-zh-tw="¥400 / ¥5 月" data-en="¥400 / ¥5 per month">¥400 / ¥5 月</td><td data-zh="每格造价 / 每月维护" data-zh-tw="每格造價 / 每月維護" data-en="Per tile cost / monthly upkeep">每格造价 / 每月维护</td></tr>
+        <tr><td data-zh="拆除返还" data-zh-tw="拆除返還" data-en="Demolish refund">拆除返还</td><td class="num">40%</td><td data-zh="按建筑或道路造价返还" data-zh-tw="按建築或道路造價返還" data-en="Of building or road cost">按建筑或道路造价返还</td></tr>
+        <tr><td data-zh="填海" data-zh-tw="填海" data-en="Reclaim">填海</td><td class="num" data-zh="¥800 + ¥700/深度" data-zh-tw="¥800 + ¥700/深度" data-en="¥800 + ¥700/depth">¥800 + ¥700/深度</td><td data-zh="深度 ≥6 封顶 ¥5,000" data-zh-tw="深度 ≥6 封頂 ¥5,000" data-en="Depth ≥6 capped at ¥5,000">深度 ≥6 封顶 ¥5,000</td></tr>
+        <tr><td data-zh="月结" data-zh-tw="月結" data-en="Month">月结</td><td class="num" data-zh="30 天" data-zh-tw="30 天" data-en="30 days">30 天</td><td data-zh="经营模式每天结算月净额 ÷ 30" data-zh-tw="經營模式每天結算月淨額 ÷ 30" data-en="Manage mode adds monthly net ÷ 30 per day">经营模式每天结算月净额 ÷ 30</td></tr>
+        <tr><td data-zh="速度档" data-zh-tw="速度檔" data-en="Speeds">速度档</td><td class="num">0 / 1×～128×</td><td data-zh="1× 下 5 分钟一天；可自定义倍率" data-zh-tw="1× 下 5 分鐘一天；可自訂倍率" data-en="5 min per day at 1×; custom rate supported">1× 下 5 分钟一天；可自定义倍率</td></tr>
+        <tr><td data-zh="税率" data-zh-tw="稅率" data-en="Tax rate">税率</td><td class="num">10%</td><td data-zh="人口税与岗位税共用" data-zh-tw="人口稅與崗位稅共用" data-en="Shared by resident and job tax">人口税与岗位税共用</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 13 -->
+    <section class="g-sec" id="saves">
+      <h2 data-zh="13. 存档与云存档" data-zh-tw="13. 存檔與雲端存檔" data-en="13. Saves &amp; cloud saves">13. 存档与云存档</h2>
+      <ul>
+        <li data-zh="<strong>一个世界就是一个存档</strong>：开始界面先显示世界列表；新建世界时填名字、种子、模式，点「创建世界」即刻写入并进入。游戏进行中会自动写回当前世界（每 3 个游戏月、切后台、关闭页面时），世界列表支持重命名、删除、导出。" data-zh-tw="<strong>一個世界就是一個存檔</strong>：開始介面先顯示世界列表；新建世界時填名字、種子、模式，點「建立世界」即刻寫入並進入。遊戲進行中會自動寫回目前世界（每 3 個遊戲月、切背景、關閉頁面時），世界列表支援重新命名、刪除、匯出。" data-en="<strong>One world = one save</strong>: the start screen lists worlds first; enter a name, seed and mode and Create World writes it immediately. The current world auto-saves (every 3 game months, when backgrounded, or on close); the list supports rename, delete and export."><strong>一个世界就是一个存档</strong>：开始界面先显示世界列表；新建世界时填名字、种子、模式，点「创建世界」即刻写入并进入。游戏进行中会自动写回当前世界（每 3 个游戏月、切后台、关闭页面时），世界列表支持重命名、删除、导出。</li>
+        <li data-zh="<strong>导入导出</strong>：可导出为 .json 存档文件，跨设备备份/迁移；导入时校验版本 v4、地图尺寸与市政厅坐标，损坏或不兼容会被拒绝，超过 5 MB 的文件直接拒绝。" data-zh-tw="<strong>匯入匯出</strong>：可匯出為 .json 存檔檔案，跨裝置備份/遷移；匯入時校驗版本 v4、地圖尺寸與市政廳座標，損壞或不兼容會被拒絕，超過 5 MB 的檔案直接拒絕。" data-en="<strong>Import / export</strong>: export a .json save for backup or moving devices; imports validate v4, map size and city hall coordinates, reject broken or incompatible files, and refuse files over 5 MB."><strong>导入导出</strong>：可导出为 .json 存档文件，跨设备备份/迁移；导入时校验版本 v4、地图尺寸与市政厅坐标，损坏或不兼容会被拒绝，超过 5 MB 的文件直接拒绝。</li>
+        <li data-zh="<strong>云端存档</strong>：game.telson.dev 版本支持注册/登录，3 个云端存档槽 + 1 个自动存档；不登录也能玩，进度存在本机浏览器里，登录后自动同步。" data-zh-tw="<strong>雲端存檔</strong>：game.telson.dev 版本支援註冊/登入，3 個雲端存檔槽 + 1 個自動存檔；不登入也能玩，進度存在本機瀏覽器裡，登入後自動同步。" data-en="<strong>Cloud saves</strong>: the game.telson.dev version supports sign-up/sign-in with 3 cloud save slots + 1 autosave; you can play without an account (progress stays in this browser) and it syncs after signing in."><strong>云端存档</strong>：game.telson.dev 版本支持注册/登录，3 个云端存档槽 + 1 个自动存档；不登录也能玩，进度存在本机浏览器里，登录后自动同步。</li>
+        <li data-zh="<strong>旧存档迁移</strong>：旧版住宅/商业/工业区划会自动换算成对应建筑，旧工业档 I1/I2/I3 分别映射为食品厂/物流仓库/炼钢厂；旧单矿种矿井会重抽为多矿种。" data-zh-tw="<strong>舊存檔遷移</strong>：舊版住宅/商業/工業區劃會自動換算成對應建築，舊工業檔 I1/I2/I3 分別映射為食品廠/物流倉庫/煉鋼廠；舊單礦種礦井會重抽為多礦種。" data-en="<strong>Legacy saves</strong>: old residential/commercial/industrial zones convert to buildings; legacy I1/I2/I3 map to food plant/warehouse/steel mill; old single-ore mines are re-rolled into multi-ore."><strong>旧存档迁移</strong>：旧版住宅/商业/工业区划会自动换算成对应建筑，旧工业档 I1/I2/I3 分别映射为食品厂/物流仓库/炼钢厂；旧单矿种矿井会重抽为多矿种。</li>
+      </ul>
+    </section>
+
+    <!-- 14 -->
+    <section class="g-sec" id="tips">
+      <h2 data-zh="14. 新手路线与技巧" data-zh-tw="14. 新手路線與技巧" data-en="14. Tips &amp; opening route">14. 新手路线与技巧</h2>
+      <ul>
+        <li data-zh="<strong>开局</strong>：先开荒 3 块地，修路连到市政厅，建 4 栋低层住宅楼；再建小型水站 + 风力发电机，最后补 2 栋临街商铺提供岗位。" data-zh-tw="<strong>開局</strong>：先開荒 3 塊地，修路連到市政廳，建 4 棟低層住宅樓；再建小型水站 + 風力發電機，最後補 2 棟臨街商鋪提供崗位。" data-en="<strong>Opening</strong>: clear 3 tiles, connect roads to the city hall and build 4 low-rise flats; add a small water station + wind turbine, then 2 street shops for jobs."><strong>开局</strong>：先开荒 3 块地，修路连到市政厅，建 4 栋低层住宅楼；再建小型水站 + 风力发电机，最后补 2 栋临街商铺提供岗位。</li>
+        <li data-zh="<strong>轻工业链</strong>：农场产粮食/棉花，食品厂/纺织厂用本地原料比外购多赚；记得把农场和工厂放在物流仓库 4 格内享受外购 9 折。" data-zh-tw="<strong>輕工業鏈</strong>：農場產糧食/棉花，食品廠/紡織廠用本地原料比外購多賺；記得把農場和工廠放在物流倉庫 4 格內享受外購 9 折。" data-en="<strong>Light industry</strong>: farms make grain/cotton, and food/textile plants earn more on local inputs than bought ones; keep farms and factories within 4 tiles of a warehouse for 10% off purchases."><strong>轻工业链</strong>：农场产粮食/棉花，食品厂/纺织厂用本地原料比外购多赚；记得把农场和工厂放在物流仓库 4 格内享受外购 9 折。</li>
+        <li data-zh="<strong>矿井与重工业</strong>：矿井盲建、多矿种全随机；炼钢厂、炼油厂、化工厂用自采矿利润最高，矿脉挖完会枯竭。" data-zh-tw="<strong>礦井與重工業</strong>：礦井盲建、多礦種全隨機；煉鋼廠、煉油廠、化工廠用自採礦利潤最高，礦脈挖完會枯竭。" data-en="<strong>Mines &amp; heavy industry</strong>: mines are blind builds with fully random multi-ore veins; steel, refinery and chemical plants profit most on self-mined ore, but veins deplete."><strong>矿井与重工业</strong>：矿井盲建、多矿种全随机；炼钢厂、炼油厂、化工厂用自采矿利润最高，矿脉挖完会枯竭。</li>
+        <li data-zh="<strong>旅游</strong>：优先划临海/沙滩/未砍伐林地/缓丘，景观分堆高后游客上限由接待容量决定；酒店配观景台最省心。" data-zh-tw="<strong>旅遊</strong>：優先劃臨海/沙灘/未砍伐林地/緩丘，景觀分堆高後遊客上限由接待容量決定；酒店配觀景台最省心。" data-en="<strong>Tourism</strong>: zone coast, beach, uncleared forest or hills first; once scenic is high, visitor count is capped by capacity. A hotel plus a lookout is the easiest combo."><strong>旅游</strong>：优先划临海/沙滩/未砍伐林地/缓丘，景观分堆高后游客上限由接待容量决定；酒店配观景台最省心。</li>
+        <li data-zh="<strong>贷款</strong>：适合借来建能快速回本的农场/工厂/矿井，回本后尽早提前还清，别让月供拖累金库；金库为负会违约扣满意度。" data-zh-tw="<strong>貸款</strong>：適合借來建能快速回本的農場/工廠/礦井，回本後盡早提前還清，別讓月供拖累金庫；金庫為負會違約扣滿意度。" data-en="<strong>Loans</strong>: borrow to build fast-payback farms, factories or mines, then repay early once profitable; a negative treasury at month end is a default and costs satisfaction."><strong>贷款</strong>：适合借来建能快速回本的农场/工厂/矿井，回本后尽早提前还清，别让月供拖累金库；金库为负会违约扣满意度。</li>
+        <li data-zh="<strong>手机/平板</strong>：用顶栏「工具」「面板」开抽屉，单指拖动/拖刷，双指缩放；完整账单在菜单或面板财政卡片里。" data-zh-tw="<strong>手機/平板</strong>：用頂欄「工具」「面板」開抽屜，單指拖動/拖刷，雙指縮放；完整帳單在選單或面板財政卡片裡。" data-en="<strong>Phone / tablet</strong>: open drawers with Tools / Panel in the top bar; drag or paint with one finger, pinch to zoom; the full bill lives in the menu or the finance card in the panel."><strong>手机/平板</strong>：用顶栏「工具」「面板」开抽屉，单指拖动/拖刷，双指缩放；完整账单在菜单或面板财政卡片里。</li>
+      </ul>
+      <div class="guide-cta">
+        <a class="btn btn--primary" href="../play/" data-zh="开始游戏 →" data-zh-tw="開始遊戲 →" data-en="Play now →">开始游戏 →</a>
+        <a class="btn btn--ghost" href="../" data-zh="返回我的城市页" data-zh-tw="返回我的城市頁" data-en="Back to My City">返回我的城市页</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>© <span data-year>2026</span> game.telson.dev · <span data-zh="手写静态站，无框架无依赖" data-zh-tw="手寫靜態站，無框架無依賴" data-en="Hand-written static site, no frameworks">手写静态站，无框架无依赖</span></span>
+    <span>
+      <a href="../../" data-zh="首页" data-zh-tw="首頁" data-en="Home">首页</a> ·
+      <a href="../" data-zh="我的城市" data-zh-tw="我的城市" data-en="My City">我的城市</a> ·
+      <a href="./" data-zh="玩法指南" data-zh-tw="玩法指南" data-en="Guide">玩法指南</a> ·
+      <a href="https://telson.dev/" target="_blank" rel="noopener">telson.dev</a> ·
+      <a href="https://github.com/telson-dev" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js?v=20261228a" defer></script>
+</body>
+</html>

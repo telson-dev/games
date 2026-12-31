@@ -1,0 +1,109 @@
+/* 玩法指南页：沿用海图纸卡风格，补目录、表格与提示框 */
+.guide-page main { max-width: 1080px; }
+.guide-page .guide-body { padding: 0 clamp(18px, 4vw, 46px) clamp(28px, 4vw, 48px); }
+
+.guide-page .toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px 16px;
+  margin: 20px 0 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.28);
+}
+.guide-page .toc a {
+  color: var(--gold-dim);
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+}
+.guide-page .toc a:hover { border-bottom-color: var(--brass); }
+
+.guide-page .g-sec { padding-top: clamp(24px, 3.2vw, 38px); }
+.guide-page .g-sec h2 {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.5vw, 28px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ink);
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.guide-page .g-sec h3 {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  margin: 18px 0 8px;
+}
+.guide-page .g-sec p,
+.guide-page .g-sec li { font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+.guide-page .g-sec p { margin: 8px 0; }
+.guide-page .g-sec ul { margin: 6px 0 10px; padding-left: 20px; }
+.guide-page .g-sec li { margin: 3px 0; }
+.guide-page .g-sec strong { color: var(--ink); }
+.guide-page .g-sec code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 1px 5px;
+  background: rgba(30, 44, 42, 0.07);
+  border: 1px solid var(--line);
+}
+
+.guide-page .table-wrap {
+  overflow-x: auto;
+  margin: 10px 0 6px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.26);
+  -webkit-overflow-scrolling: touch;
+}
+.guide-page table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+  font-size: 12.5px;
+}
+.guide-page th,
+.guide-page td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.guide-page tr:last-child td { border-bottom: 0; }
+.guide-page th {
+  font-family: var(--serif);
+  color: var(--ink);
+  background: rgba(30, 44, 42, 0.06);
+  white-space: nowrap;
+}
+.guide-page td b { color: var(--ink); }
+.guide-page .num { font-family: var(--mono); white-space: nowrap; }
+
+.guide-page .note {
+  margin: 12px 0;
+  padding: 10px 13px;
+  border-left: 3px solid var(--brass);
+  background: rgba(255, 255, 255, 0.32);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.guide-page .note strong { color: var(--ink); }
+
+.guide-page .guide-cta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .guide-page table { min-width: 540px; }
+  .guide-page .toc { grid-template-columns: 1fr 1fr; }
+  .guide-page .g-sec p, .guide-page .g-sec li { font-size: 13.5px; }
+}
