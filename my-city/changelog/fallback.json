@@ -1,13 +1,27 @@
 {
- "generated": "2027-01-01T02:09:18.167Z",
+ "generated": "2027-01-01T04:48:22.696Z",
  "repo": "WinbowJi/city-mayor",
  "commits": [
   {
-   "sha": "9ef660fd4e9712f99accc3c8c771514ddda8f672",
+   "sha": "6f3a3a888cd94d43224b1be4a54ebf526090bc6a",
+   "date": "2027-01-01T10:21:24+08:00",
+   "message": "test: 更新日志回归补充最近更新时间断言",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/6f3a3a888cd94d43224b1be4a54ebf526090bc6a"
+  },
+  {
+   "sha": "\nb66cfcab55f5c5fbd8bf16da2330f8562a9a1d82",
+   "date": "2027-01-01T10:12:27+08:00",
+   "message": "feat: 游戏入口增加更新日志链接并新增更新日志页回归",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nb66cfcab55f5c5fbd8bf16da2330f8562a9a1d82"
+  },
+  {
+   "sha": "\n9ef660fd4e9712f99accc3c8c771514ddda8f672",
    "date": "2027-01-01T06:49:20+08:00",
    "message": "feat: 菜单字体设置显示当前百分比",
    "body": "",
-   "url": "https://github.com/WinbowJi/city-mayor/commit/9ef660fd4e9712f99accc3c8c771514ddda8f672"
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n9ef660fd4e9712f99accc3c8c771514ddda8f672"
   },
   {
    "sha": "\na8f6c47a94d6986355b6c31a7a86511d85c0e367",
@@ -407,20 +421,6 @@
    "message": "fix(web): 补充转义 HTML 单引号",
    "body": "让 CM.esc 同时转义单引号，覆盖单引号属性拼接等上下文；更新纯函数回归断言。",
    "url": "https://github.com/WinbowJi/city-mayor/commit/\n82c749616cc2b1a1a6722c429e37979292d06b12"
-  },
-  {
-   "sha": "\n5670376d6f61e5ef804be734b915297fe436cfd6",
-   "date": "2026-12-27T06:02:40+08:00",
-   "message": "test(web): 守护首页完整引用运行时脚本",
-   "body": "",
-   "url": "https://github.com/WinbowJi/city-mayor/commit/\n5670376d6f61e5ef804be734b915297fe436cfd6"
-  },
-  {
-   "sha": "\n99eb31cf91debbe27ea5818fa9657fe2bf9e1d97",
-   "date": "2026-12-27T03:04:16+08:00",
-   "message": "test(web): 扩展纯本地守护覆盖小程序壳",
-   "body": "",
-   "url": "https://github.com/WinbowJi/city-mayor/commit/\n99eb31cf91debbe27ea5818fa9657fe2bf9e1d97"
   }
  ]
 }
