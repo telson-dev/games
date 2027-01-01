@@ -998,7 +998,9 @@
 
   G.slotName = function (id) {
     const entry = readIndex().find(function (e) { return e.id === id; });
-    return entry ? entry.name : id;
+    if (entry) return entry.name;
+    const cs = (G.cloudSaves || []).find(function (x) { return x.id === id; });
+    return cs && cs.name ? cs.name : id;
   };
 
   function describeCloudSave(cs) {
