@@ -3,6 +3,7 @@
   'use strict';
   var list = document.getElementById('clList');
   var sourceEl = document.getElementById('clSource');
+  var updatedEl = document.getElementById('clUpdated');
   if (!list) return;
   var API = 'https://api.github.com/repos/WinbowJi/city-mayor/commits?per_page=60';
   var CACHE_KEY = 'cm_changelog_v1';
@@ -57,6 +58,14 @@
     return lang === 'en' ? 'en-US' : (lang === 'zh-TW' ? 'zh-TW' : 'zh-CN');
   }
 
+  function formatTime(iso) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleString(locale(), { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (e) { return ''; }
+  }
+
   function formatDay(day) {
     try {
       var d = new Date(day + 'T00:00:00');
@@ -78,6 +87,12 @@
       sourceEl.innerHTML = state.source === 'api'
         ? L('数据来源：<b>GitHub 实时提交记录</b>（WinbowJi/city-mayor）', '資料來源：<b>GitHub 即時提交記錄</b>（WinbowJi/city-mayor）', 'Source: <b>live GitHub commits</b> (WinbowJi/city-mayor)')
         : L('GitHub 接口暂时不可用，当前显示<b>本地快照</b>（生成于 ' + esc((state.generated || '').slice(0, 10)) + '）', 'GitHub 介面暫時不可用，目前顯示<b>本機快照</b>（產生於 ' + esc((state.generated || '').slice(0, 10)) + '）', 'GitHub API is unavailable right now, showing a <b>local snapshot</b> (generated ' + esc((state.generated || '').slice(0, 10)) + ')');
+    }
+    if (updatedEl) {
+      var latest = '';
+      data.forEach(function (raw) { if (raw.date && raw.date > latest) latest = raw.date; });
+      var t = latest ? formatTime(latest) : '';
+      updatedEl.textContent = t ? L('最近更新：' + t, '最近更新：' + t, 'Last updated: ' + t) : '';
     }
     var groups = {};
     data.forEach(function (raw) {
