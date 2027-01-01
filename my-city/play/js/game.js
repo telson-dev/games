@@ -1018,9 +1018,25 @@
   G.listSaves = function () {
     const out = [];
     const seen = {};
+    const cloudMap = {};
+    (G.cloudSaves || []).forEach(function (cs) { if (cs && cs.id) cloudMap[cs.id] = cs; });
     readIndex().forEach(function (entry) {
       seen[entry.id] = 1;
       const raw = store.get(key(entry.id));
+      const cs = cloudMap[entry.id];
+      if (!raw && cs) {
+        /* 本机只有索引没有实体（如刚读档还没自动保存），用云端条目展示，避免误显示为损坏且无法操作 */
+        out.push({
+          id: entry.id,
+          name: entry.name || cs.name || (entry.id === 'auto' ? '自动存档' : '云端存档'),
+          desc: describeCloudSave(cs),
+          exists: true,
+          cloud: true,
+          at: Math.max(entry.at || 0, Math.round((cs.updatedAt || 0) * 1000)),
+          isCurrent: entry.id === G.worldId
+        });
+        return;
+      }
       out.push({
         id: entry.id,
         name: entry.name,

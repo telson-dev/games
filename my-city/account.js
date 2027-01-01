@@ -113,10 +113,28 @@
           '<span class="save-size">' + Math.round(s.bytes / 1024) + ' KB · ' + fmtTime(s.updatedAt) + '</span>' +
           '<a class="save-go" href="play/?save=' + encodeURIComponent(s.id) + '">' +
           escapeHtml(L('继续游玩 →', '繼續遊玩 →', 'Continue →')) + '</a>' +
+          '<button type="button" class="linkbtn" data-crename="' + escapeHtml(s.id) + '">' +
+          escapeHtml(L('重命名', '重新命名', 'Rename')) + '</button>' +
           '</div>';
       }).join('');
       body.innerHTML = head + rows;
     }
+    body.querySelectorAll('[data-crename]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-crename');
+        var cur = (saves.find(function (x) { return x.id === id; }) || {}).name || '';
+        var name = window.prompt(L('重命名云端存档', '重新命名雲端存檔', 'Rename cloud save'), cur);
+        if (name == null) return;
+        name = String(name).trim().slice(0, 40);
+        if (!name) { say(L('名字不能为空', '名稱不能為空', 'Name cannot be empty'), 'err'); return; }
+        MCCloud.rename(id, name).then(function () {
+          say(L('已重命名', '已重新命名', 'Renamed'), 'ok');
+          refresh();
+        }).catch(function (e) {
+          say(L('重命名失败：', '重新命名失敗：', 'Rename failed: ') + e.message, 'err');
+        });
+      });
+    });
     var lo = $('#btnLogout');
     if (lo) lo.addEventListener('click', function () {
       busy(true);
