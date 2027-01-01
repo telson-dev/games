@@ -754,7 +754,18 @@
     if (!finalName) return false;
     const idx = readIndex();
     const entry = idx.find(function (e) { return e.id === id; });
-    if (!entry) return false;
+    if (!entry) {
+      const cs = (G.cloudSaves || []).find(function (x) { return x.id === id; });
+      if (!cs) return false;
+      cs.name = finalName;
+      if (window.MCCloud && G.cloudUser) {
+        MCCloud.rename(id, finalName).catch(function (e) {
+          G.cloudError = e.message;
+          if (CM.ui && CM.ui.cloudBadge) CM.ui.cloudBadge('err');
+        });
+      }
+      return true;
+    }
     entry.name = finalName;
     if (!writeIndex(idx)) return false;
     if (window.MCCloud && G.cloudUser) {
@@ -862,6 +873,7 @@
     store.del(key(id));
     const idx = readIndex().filter(function (e) { return e.id !== id; });
     writeIndex(idx);
+    G.cloudSaves = (G.cloudSaves || []).filter(function (x) { return x.id !== id; });
     if (G.worldId === id) G.worldId = null;
     if (window.MCCloud && G.cloudUser) {
       MCCloud.del(id).catch(function () { });
@@ -900,7 +912,8 @@
         G.worldId = id;
         var idx = readIndex();
         if (!idx.some(function (e) { return e.id === id; })) {
-          idx.unshift({ id: id, name: '云端世界', at: Date.now() });
+          var meta = (G.cloudSaves || []).find(function (x) { return x.id === id; }) || {};
+          idx.unshift({ id: id, name: meta.name || (id === 'auto' ? '自动存档' : '云端世界'), at: Math.round((meta.updatedAt || 0) * 1000) || Date.now() });
           writeIndex(idx);
         }
       }
@@ -988,10 +1001,25 @@
     return entry ? entry.name : id;
   };
 
-  /* 世界列表按索引顺序（新建的在前） */
+  function describeCloudSave(cs) {
+    const m = cs.meta || {};
+    const c = CM.sim.calendar(m.day || 1);
+    const parts = [
+      m.mode === 'sandbox' ? '沙盒' : '经营',
+      '第 ' + c.year + ' 年 ' + c.month + ' 月 ' + c.day + ' 日',
+      '人口 ' + Math.round(m.pop || 0)
+    ];
+    if (m.seed) parts.push('种子 ' + m.seed);
+    parts.push('云端');
+    return parts.join(' · ');
+  }
+
+  /* 世界列表按索引顺序（新建的在前）；已登录时把云端独有的存档也并进来 */
   G.listSaves = function () {
     const out = [];
+    const seen = {};
     readIndex().forEach(function (entry) {
+      seen[entry.id] = 1;
       const raw = store.get(key(entry.id));
       out.push({
         id: entry.id,
@@ -1000,6 +1028,19 @@
         exists: !!raw,
         at: entry.at || 0,
         isCurrent: entry.id === G.worldId
+      });
+    });
+    (G.cloudSaves || []).forEach(function (cs) {
+      if (!cs || !cs.id || seen[cs.id]) return;
+      const label = cs.name || (cs.id === 'auto' ? '自动存档' : '云端存档');
+      out.push({
+        id: cs.id,
+        name: label,
+        desc: describeCloudSave(cs),
+        exists: true,
+        cloud: true,
+        at: Math.round((cs.updatedAt || 0) * 1000),
+        isCurrent: cs.id === G.worldId
       });
     });
     return out;

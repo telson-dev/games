@@ -103,44 +103,38 @@
         <p class="lead" data-zh="注册即可保存 3 个云端存档槽，自动存档同步到服务器；不登录也能玩，进度存在本机浏览器里。" data-zh-tw="註冊即可儲存 3 個雲端存檔槽，自動存檔同步到伺服器；不登入也能玩，進度存在本機瀏覽器裡。" data-en="Sign up to keep 3 cloud save slots with autosaves synced to the server. You can play without an account too — progress stays in this browser.">注册即可保存 3 个云端存档槽，自动存档同步到服务器；不登录也能玩，进度存在本机浏览器里。</p>
       </div>
 
-      <div class="grid grid--2" style="gap:18px">
-        <div class="card reveal" id="authCard">
-          <h3 id="authTitle" style="font-size:17px;margin-bottom:16px" data-zh="登录 / 注册" data-zh-tw="登入 / 註冊" data-en="Sign in / Sign up">登录 / 注册</h3>
-          <form id="authForm" autocomplete="on" novalidate>
-            <label class="field">
-              <span data-zh="用户名" data-zh-tw="使用者名稱" data-en="Username">用户名</span>
-              <input id="authUser" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="3～24 位，字母数字下划线" data-zh-placeholder="3～24 位，字母数字下划线" data-zh-tw-placeholder="3～24 位，字母數字底線" data-en-placeholder="3–24 characters: letters, digits, underscore" required>
-            </label>
-            <label class="field">
-              <span data-zh="密码" data-zh-tw="密碼" data-en="Password">密码</span>
-              <input id="authPass" name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="至少 8 位" data-zh-placeholder="至少 8 位" data-zh-tw-placeholder="至少 8 位" data-en-placeholder="At least 8 characters" required>
-            </label>
-            <div class="btn-row" style="margin-top:16px">
-              <button class="btn btn--primary" type="submit" data-act="login" id="btnLogin" data-zh="登录" data-zh-tw="登入" data-en="Sign in">登录</button>
-              <button class="btn btn--ghost" type="button" data-act="register" id="btnRegister" data-zh="注册新账号" data-zh-tw="註冊新帳號" data-en="Create account">注册新账号</button>
-            </div>
-            <p id="authMsg" class="auth-msg" role="status" aria-live="polite"></p>
-          </form>
-          <div id="authLogged" hidden>
-            <p class="auth-user"><span data-zh="已登录：" data-zh-tw="已登入：" data-en="Signed in: ">已登录：</span><strong id="authWho"></strong></p>
-            <p class="muted" style="font-size:13.5px;margin:0" data-zh="在右侧「云端存档」里可以继续游玩，或退出登录。" data-zh-tw="在右側「雲端存檔」裡可以繼續遊玩，或登出。" data-en="Continue playing from &quot;Cloud saves&quot; on the right, or sign out.">在右侧「云端存档」里可以继续游玩，或退出登录。</p>
+      <div class="card reveal" id="authCard" style="max-width:680px">
+        <h3 id="authTitle" style="font-size:17px;margin-bottom:16px" data-zh="登录 / 注册" data-zh-tw="登入 / 註冊" data-en="Sign in / Sign up">登录 / 注册</h3>
+        <form id="authForm" autocomplete="on" novalidate>
+          <label class="field">
+            <span data-zh="用户名" data-zh-tw="使用者名稱" data-en="Username">用户名</span>
+            <input id="authUser" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="3～24 位，字母数字下划线" data-zh-placeholder="3～24 位，字母数字下划线" data-zh-tw-placeholder="3～24 位，字母數字底線" data-en-placeholder="3–24 characters: letters, digits, underscore" required>
+          </label>
+          <label class="field">
+            <span data-zh="密码" data-zh-tw="密碼" data-en="Password">密码</span>
+            <input id="authPass" name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="至少 8 位" data-zh-placeholder="至少 8 位" data-zh-tw-placeholder="至少 8 位" data-en-placeholder="At least 8 characters" required>
+          </label>
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn btn--primary" type="submit" data-act="login" id="btnLogin" data-zh="登录" data-zh-tw="登入" data-en="Sign in">登录</button>
+            <button class="btn btn--ghost" type="button" data-act="register" id="btnRegister" data-zh="注册新账号" data-zh-tw="註冊新帳號" data-en="Create account">注册新账号</button>
           </div>
+          <p id="authMsg" class="auth-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div id="authLogged" hidden>
+          <p class="auth-user"><span data-zh="已登录：" data-zh-tw="已登入：" data-en="Signed in: ">已登录：</span><strong id="authWho"></strong></p>
+          <p class="muted" style="font-size:13.5px;margin:0" data-zh="在下方「云端存档」里可以继续游玩，或退出登录。" data-zh-tw="在下方「雲端存檔」裡可以繼續遊玩，或登出。" data-en="Continue from &quot;Cloud saves&quot; below, or sign out.">在下方「云端存档」里可以继续游玩，或退出登录。</p>
         </div>
-
-        <div class="card reveal" id="cloudCard">
-          <h3 style="font-size:17px;margin-bottom:16px" data-zh="云端存档" data-zh-tw="雲端存檔" data-en="Cloud saves">云端存档</h3>
-          <div id="cloudBody">
-            <p class="muted" style="font-size:13.5px;margin:0" data-zh="尚未登录。登录后这里会列出你在云端的存档，可以直接读档继续。" data-zh-tw="尚未登入。登入後這裡會列出你在雲端的存檔，可以直接讀檔繼續。" data-en="Not signed in yet. Once you sign in, your cloud saves will show up here so you can load and continue.">
-              尚未登录。登录后这里会列出你在云端的存档，可以直接读档继续。
-            </p>
-          </div>
-          <ul class="ticks" style="font-size:13.5px;margin-top:16px">
-            <li data-zh="3 个手动存档槽 + 1 个自动存档" data-zh-tw="3 個手動存檔槽 + 1 個自動存檔" data-en="3 manual save slots + 1 autosave">3 个手动存档槽 + 1 个自动存档</li>
-            <li data-zh="服务器只收存档数据，不记录你的操作过程" data-zh-tw="伺服器只收存檔資料，不記錄你的操作過程" data-en="The server only stores save data, never your play history">服务器只收存档数据，不记录你的操作过程</li>
-            <li data-zh="密码用加盐哈希存储，绝不明文落库" data-zh-tw="密碼用加鹽雜湊儲存，絕不明文落庫" data-en="Passwords are stored salted and hashed, never in plain text">密码用加盐哈希存储，绝不明文落库</li>
-          </ul>
+        <div id="cloudBody" style="margin-top:14px">
+          <p class="muted" style="font-size:13.5px;margin:0" data-zh="尚未登录。登录后这里会列出你在云端的存档，也可以直接进入游戏在开始界面读取云端存档。" data-zh-tw="尚未登入。登入後這裡會列出你在雲端的存檔，也可以直接進入遊戲在開始介面讀取雲端存檔。" data-en="Not signed in yet. Once you sign in, your cloud saves will be listed here — and in the game's start screen.">
+            尚未登录。登录后这里会列出你在云端的存档，也可以直接进入游戏在开始界面读取云端存档。
+          </p>
         </div>
-      </div>
+        <ul class="ticks" style="font-size:13.5px;margin-top:16px">
+          <li data-zh="3 个手动存档槽 + 1 个自动存档" data-zh-tw="3 個手動存檔槽 + 1 個自動存檔" data-en="3 manual save slots + 1 autosave">3 个手动存档槽 + 1 个自动存档</li>
+          <li data-zh="服务器只收存档数据，不记录你的操作过程" data-zh-tw="伺服器只收存檔資料，不記錄你的操作過程" data-en="The server only stores save data, never your play history">服务器只收存档数据，不记录你的操作过程</li>
+          <li data-zh="密码用加盐哈希存储，绝不明文落库" data-zh-tw="密碼用加鹽雜湊儲存，絕不明文落庫" data-en="Passwords are stored salted and hashed, never in plain text">密码用加盐哈希存储，绝不明文落库</li>
+        </ul>
+      </div>      </div>
     </div>
   </section>
 

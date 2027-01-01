@@ -44,6 +44,13 @@
 
         badge('已登录 ' + G.cloudUser.username, 'ok', '云端账号：' + G.cloudUser.username);
 
+        /* 拉取云端存档列表并并入开始界面世界列表（换设备登录也能看到） */
+        MCCloud.saves().then(function (j) {
+          G.cloudSaves = (j && j.saves) || [];
+          if (CM.ui && CM.ui.renderWorlds) CM.ui.renderWorlds();
+          if (G.cloudSaves.length) badge('已登录 ' + G.cloudUser.username + ' · 云端 ' + G.cloudSaves.length + ' 档', 'ok', '云端账号：' + G.cloudUser.username);
+        }).catch(function () { G.cloudSaves = []; });
+
         var q = new URLSearchParams(location.search);
         var saveId = q.get('save') || q.get('slot');
         if (saveId) {
