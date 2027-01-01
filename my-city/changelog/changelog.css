@@ -1,0 +1,40 @@
+/* 更新日志页 */
+.cl-wrap { padding: 0 clamp(18px, 4vw, 46px) clamp(28px, 4vw, 48px); }
+.cl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
+.cl-source { font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
+.cl-source b { color: var(--ink); }
+.cl-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cl-actions .btn { height: 34px; padding: 0 14px; font-size: 12px; }
+.cl-note {
+  margin: 16px 0; padding: 12px 14px; border-left: 3px solid var(--brass);
+  background: rgba(255, 255, 255, 0.3); font-size: 13px; line-height: 1.8; color: var(--ink-2);
+}
+.cl-day { margin-top: 20px; }
+.cl-day h3 {
+  margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  font-family: var(--serif); font-size: 15px; letter-spacing: 1px; color: var(--ink);
+  display: flex; align-items: baseline; gap: 10px;
+}
+.cl-day h3 span { font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-weight: 400; letter-spacing: 0; }
+.cl-item {
+  display: flex; align-items: flex-start; gap: 10px; padding: 7px 0;
+  border-bottom: 1px dotted var(--line); font-size: 13.5px; line-height: 1.65; color: var(--ink-2);
+}
+.cl-badge {
+  flex: none; margin-top: 2px; padding: 1px 7px; border-radius: 2px; font-family: var(--mono);
+  font-size: 10.5px; line-height: 1.6; border: 1px solid var(--line-strong); color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.35); white-space: nowrap;
+}
+.cl-badge--feat { color: var(--green); border-color: rgba(47, 107, 76, 0.45); background: rgba(47, 107, 76, 0.08); }
+.cl-badge--fix { color: var(--seal); border-color: rgba(157, 52, 40, 0.42); background: rgba(157, 52, 40, 0.07); }
+.cl-badge--balance { color: var(--amber); border-color: rgba(150, 103, 28, 0.45); background: rgba(150, 103, 28, 0.08); }
+.cl-badge--test, .cl-badge--docs, .cl-badge--chore { color: var(--ink-3); }
+.cl-msg { flex: 1; min-width: 0; color: var(--ink); }
+.cl-meta { flex: none; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+.cl-meta a { color: var(--gold-dim); text-decoration: none; border-bottom: 1px dashed transparent; }
+.cl-meta a:hover { border-bottom-color: var(--brass); }
+@media (max-width: 700px) {
+  .cl-item { flex-wrap: wrap; gap: 4px 8px; }
+  .cl-msg { flex: 1 1 calc(100% - 70px); }
+  .cl-meta { flex-basis: 100%; padding-left: 0; }
+}

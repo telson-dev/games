@@ -1,0 +1,426 @@
+{
+ "generated": "2027-01-01T02:09:18.167Z",
+ "repo": "WinbowJi/city-mayor",
+ "commits": [
+  {
+   "sha": "9ef660fd4e9712f99accc3c8c771514ddda8f672",
+   "date": "2027-01-01T06:49:20+08:00",
+   "message": "feat: 菜单字体设置显示当前百分比",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/9ef660fd4e9712f99accc3c8c771514ddda8f672"
+  },
+  {
+   "sha": "\na8f6c47a94d6986355b6c31a7a86511d85c0e367",
+   "date": "2027-01-01T00:49:48+08:00",
+   "message": "docs: 更新多机型回归断言计数",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\na8f6c47a94d6986355b6c31a7a86511d85c0e367"
+  },
+  {
+   "sha": "\n067a077f8a6b83903864dc7815ca85308be3021b",
+   "date": "2027-01-01T00:49:21+08:00",
+   "message": "fix: 手机输入框保持不低于 16px 避免 iOS 聚焦放大",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n067a077f8a6b83903864dc7815ca85308be3021b"
+  },
+  {
+   "sha": "\nb44c8df1176758887b5ed697f839a4d1e8aa3083",
+   "date": "2026-12-31T21:11:14+08:00",
+   "message": "feat: 新增字体大小自动缩放与菜单手动档位",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nb44c8df1176758887b5ed697f839a4d1e8aa3083"
+  },
+  {
+   "sha": "\n0c40e811f8b6312404537765d338086818426279",
+   "date": "2026-12-31T21:02:59+08:00",
+   "message": "fix: 道路元素按等距深度排序绘制并去掉路灯圆形光晕",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n0c40e811f8b6312404537765d338086818426279"
+  },
+  {
+   "sha": "\n2e50f838f14136becc4f3f35acf62840bf9a1204",
+   "date": "2026-12-31T20:57:37+08:00",
+   "message": "fix: 路灯改立路缘、车辆靠右车道、行人走人行道，移除路中光斑",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n2e50f838f14136becc4f3f35acf62840bf9a1204"
+  },
+  {
+   "sha": "\n432c43350a8151f863719ac2780e821f882f3d22",
+   "date": "2026-12-31T18:49:03+08:00",
+   "message": "test: 多机型回归补手机沉浸模式断言",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n432c43350a8151f863719ac2780e821f882f3d22"
+  },
+  {
+   "sha": "\n2a2262ddc18945a85cf646a77d3ab2e8028fc8db",
+   "date": "2026-12-31T17:19:59+08:00",
+   "message": "feat: 新增沉浸模式（隐藏界面与地块颜色，I/Esc 或按钮退出）",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n2a2262ddc18945a85cf646a77d3ab2e8028fc8db"
+  },
+  {
+   "sha": "\n162b949ccf189d5b1d006c7e26c18bcf7ed44b30",
+   "date": "2026-12-31T17:15:36+08:00",
+   "message": "feat: 新增海浪反光、帆船、飞鸟、摆树、路灯、车辆与行人等环境动效",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n162b949ccf189d5b1d006c7e26c18bcf7ed44b30"
+  },
+  {
+   "sha": "\nbc408ba4d946a98cb3bb31d87c44e5f0c19c9c67",
+   "date": "2026-12-31T17:06:03+08:00",
+   "message": "docs: 更新网页端回归断言计数",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nbc408ba4d946a98cb3bb31d87c44e5f0c19c9c67"
+  },
+  {
+   "sha": "\n52c0dd9e2064b7ac70e2202fafe1526f98a670a5",
+   "date": "2026-12-31T17:05:38+08:00",
+   "message": "feat: 游戏页开始界面与菜单增加站点导航入口",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n52c0dd9e2064b7ac70e2202fafe1526f98a670a5"
+  },
+  {
+   "sha": "\n168171413c606aee83ffe7e5a79ec1acc4587126",
+   "date": "2026-12-31T16:43:49+08:00",
+   "message": "feat: 玩法说明增加完整图文指南链接与指南页回归",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n168171413c606aee83ffe7e5a79ec1acc4587126"
+  },
+  {
+   "sha": "\n6aec8c3d3f4f0ef7153f83c0029ccc0a5e8227bd",
+   "date": "2026-12-31T15:27:23+08:00",
+   "message": "feat: 农场产量加入 ±10% 确定性波动",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n6aec8c3d3f4f0ef7153f83c0029ccc0a5e8227bd"
+  },
+  {
+   "sha": "\n92b28f2985fa3b21428ec95fcb00a0a80508410c",
+   "date": "2026-12-31T12:27:24+08:00",
+   "message": "test: 长期推演混入农场验证本地原料链",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n92b28f2985fa3b21428ec95fcb00a0a80508410c"
+  },
+  {
+   "sha": "\n64329f2de0cb9aeaa4d83476b5897d6422cd5d98",
+   "date": "2026-12-31T09:28:37+08:00",
+   "message": "feat: 新增农场建筑并让粮食/棉花可本地生产",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n64329f2de0cb9aeaa4d83476b5897d6422cd5d98"
+  },
+  {
+   "sha": "\nece24d43bfbddee5ad088848bc7cae647145145e",
+   "date": "2026-12-31T06:29:23+08:00",
+   "message": "feat: 手机/平板抽屉增加显式关闭按钮",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nece24d43bfbddee5ad088848bc7cae647145145e"
+  },
+  {
+   "sha": "\n34ab9ff8e742f2172c5ab251c990eb7548e3c3ac",
+   "date": "2026-12-31T03:27:54+08:00",
+   "message": "fix: 跨断点旋转时自动收起手机抽屉",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n34ab9ff8e742f2172c5ab251c990eb7548e3c3ac"
+  },
+  {
+   "sha": "\nf10f5d978c03ba7e2ed66a090f43d8d526d5ea9d",
+   "date": "2026-12-31T00:28:22+08:00",
+   "message": "fix: 手机端关键触控目标加大并补适配断言",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nf10f5d978c03ba7e2ed66a090f43d8d526d5ea9d"
+  },
+  {
+   "sha": "\n57bd09eed7f830d9b510a762f8b589a8ca9df402",
+   "date": "2026-12-30T21:28:02+08:00",
+   "message": "test: 多机型回归补充手机详情卡与弹窗适配断言",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n57bd09eed7f830d9b510a762f8b589a8ca9df402"
+  },
+  {
+   "sha": "\n5241a6244d4bfae0b5d570c8062a8439bfcbfcb7",
+   "date": "2026-12-30T20:58:20+08:00",
+   "message": "test: 多机型适配回归补充开始界面布局断言",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n5241a6244d4bfae0b5d570c8062a8439bfcbfcb7"
+  },
+  {
+   "sha": "\n4f9a1bd3882e2f8affc8f4dc037baabe4a110150",
+   "date": "2026-12-30T20:56:46+08:00",
+   "message": "feat: 网页版适配手机与平板（触屏手势、抽屉布局与多机型回归）",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n4f9a1bd3882e2f8affc8f4dc037baabe4a110150"
+  },
+  {
+   "sha": "\n615be7486cb2b19e68aad98b0dd0e3b1c724429a",
+   "date": "2026-12-30T20:37:49+08:00",
+   "message": "balance: 食品厂与纺织厂加入粮食/棉花原料链",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n615be7486cb2b19e68aad98b0dd0e3b1c724429a"
+  },
+  {
+   "sha": "\nc68de028ce2980bb08ff0736d7425cc03e5c5813",
+   "date": "2026-12-30T15:27:33+08:00",
+   "message": "feat: 小游戏概况面板收入支出改为实时测算",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nc68de028ce2980bb08ff0736d7425cc03e5c5813"
+  },
+  {
+   "sha": "\n8f3b1d29056bc3251b7a21c54b1cf3bbf0f49842",
+   "date": "2026-12-30T12:28:09+08:00",
+   "message": "feat: 小游戏概况补今日贸易净额并加固预览壳冒烟",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n8f3b1d29056bc3251b7a21c54b1cf3bbf0f49842"
+  },
+  {
+   "sha": "\n4e9eb1042e18c07bf8f9be682a8108dc469a4e68",
+   "date": "2026-12-30T09:27:12+08:00",
+   "message": "feat: 网页产业与资源卡片补充今日贸易净额",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n4e9eb1042e18c07bf8f9be682a8108dc469a4e68"
+  },
+  {
+   "sha": "\n582c82595c9f0cd4986e33f52405a78ac7b29329",
+   "date": "2026-12-30T06:26:59+08:00",
+   "message": "balance: 提高食品厂与纺织厂造价维护并下调产出",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n582c82595c9f0cd4986e33f52405a78ac7b29329"
+  },
+  {
+   "sha": "\n5e3ff2f6a2d91ebd1656e95fca5fd6ebf3863ca0",
+   "date": "2026-12-30T03:27:04+08:00",
+   "message": "balance: 下调无原料的食品厂与纺织厂日产出",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n5e3ff2f6a2d91ebd1656e95fca5fd6ebf3863ca0"
+  },
+  {
+   "sha": "\n433e14413322cfe01dc82526f1af320bfc92a3f5",
+   "date": "2026-12-30T00:26:51+08:00",
+   "message": "fix: 长期推演给工业区单独补水供电",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n433e14413322cfe01dc82526f1af320bfc92a3f5"
+  },
+  {
+   "sha": "\n208a0e1f74c0e6e86b11fe1ff32124426fe22038",
+   "date": "2026-12-29T21:27:04+08:00",
+   "message": "fix: 长期推演脚本适配新地图尺寸与分类工厂",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n208a0e1f74c0e6e86b11fe1ff32124426fe22038"
+  },
+  {
+   "sha": "\nbe072e69badf1a4b49aa05ba19107521790d8abb",
+   "date": "2026-12-29T18:26:57+08:00",
+   "message": "test: 帮助文案回归覆盖种子、矿井、旅游区与贷款等新机制",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nbe072e69badf1a4b49aa05ba19107521790d8abb"
+  },
+  {
+   "sha": "\nbb74c710b80bf3bb96e355ba44ee70b4170c7c51",
+   "date": "2026-12-29T15:28:24+08:00",
+   "message": "fix: 账单贷款月供按当前贷款实时测算",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nbb74c710b80bf3bb96e355ba44ee70b4170c7c51"
+  },
+  {
+   "sha": "\naa421b52e99a98fcabec1cf2f4e2e180e5808d3c",
+   "date": "2026-12-29T12:27:53+08:00",
+   "message": "feat: 账单补充今日贸易净额并修正口径说明",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\naa421b52e99a98fcabec1cf2f4e2e180e5808d3c"
+  },
+  {
+   "sha": "\n2cfdbdf6f1cea1e8925ab2e95e725f6d9dc3442f",
+   "date": "2026-12-29T09:27:51+08:00",
+   "message": "fix: 账单人口税、岗位税与旅游收入改为实时测算",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n2cfdbdf6f1cea1e8925ab2e95e725f6d9dc3442f"
+  },
+  {
+   "sha": "\n2396c23ae74227ff67791877b78346872a6e7d5b",
+   "date": "2026-12-29T06:27:57+08:00",
+   "message": "fix: 账单道路维护按当前道路格数实时统计",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n2396c23ae74227ff67791877b78346872a6e7d5b"
+  },
+  {
+   "sha": "\n00bde5ed8949d96a8f8924fab9acfc74b4800e77",
+   "date": "2026-12-29T03:27:52+08:00",
+   "message": "fix: 账单建筑维护合计按当前运营建筑实时汇总",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n00bde5ed8949d96a8f8924fab9acfc74b4800e77"
+  },
+  {
+   "sha": "\ndef4e0af26ff99499c2823d6de22fceef71e5bd4",
+   "date": "2026-12-29T00:27:25+08:00",
+   "message": "feat: 网页完整账单的建筑维护构成改为逐行展示",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\ndef4e0af26ff99499c2823d6de22fceef71e5bd4"
+  },
+  {
+   "sha": "\n2cb085e6ecb0ed6466adf76596797cf316b397b9",
+   "date": "2026-12-28T21:26:49+08:00",
+   "message": "test: 补充贷款月结扣款、到期移除与违约断言",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n2cb085e6ecb0ed6466adf76596797cf316b397b9"
+  },
+  {
+   "sha": "\n11cd5bf318945fce287f5eacc8930bbcef7f01ff",
+   "date": "2026-12-28T18:27:38+08:00",
+   "message": "test: 预览壳冒烟覆盖借款到账与提前还清",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n11cd5bf318945fce287f5eacc8930bbcef7f01ff"
+  },
+  {
+   "sha": "\ncac085ad34b42ed1eb76030fee0ee90547277a9b",
+   "date": "2026-12-28T15:27:50+08:00",
+   "message": "feat: 贷款面板显示贷款余额与当前月供",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\ncac085ad34b42ed1eb76030fee0ee90547277a9b"
+  },
+  {
+   "sha": "\n1b59400a08f9ed8f650f5eb4d6f14b1c15f707c8",
+   "date": "2026-12-28T12:28:04+08:00",
+   "message": "feat: 小游戏贷款面板限宽居中并纳入预览壳冒烟",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n1b59400a08f9ed8f650f5eb4d6f14b1c15f707c8"
+  },
+  {
+   "sha": "\na08b3eae458731eb7ccb5cf3493efb55f00ed261",
+   "date": "2026-12-28T09:28:07+08:00",
+   "message": "feat: 小游戏账单面板限宽居中并纳入预览壳冒烟截图",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\na08b3eae458731eb7ccb5cf3493efb55f00ed261"
+  },
+  {
+   "sha": "\n0f0a4b925b241d00821c062e390a877b465b3c16",
+   "date": "2026-12-28T06:27:36+08:00",
+   "message": "feat: 菜单增加完整账单入口",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n0f0a4b925b241d00821c062e390a877b465b3c16"
+  },
+  {
+   "sha": "\n73bdcae8c00d8972dbe78178dcf359f7343ad4b7",
+   "date": "2026-12-28T03:26:49+08:00",
+   "message": "feat: 小游戏 HUD 增加账单快捷按钮",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n73bdcae8c00d8972dbe78178dcf359f7343ad4b7"
+  },
+  {
+   "sha": "\na4b14e886099d0dc8e50d40e2183fda440d5a5b5",
+   "date": "2026-12-28T00:27:05+08:00",
+   "message": "feat: 小游戏完整账单补充建筑维护构成、停摆数量与底部关闭按钮",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\na4b14e886099d0dc8e50d40e2183fda440d5a5b5"
+  },
+  {
+   "sha": "\nab55944a6675e3bc5bc10f49c925828a8e4f25fe",
+   "date": "2026-12-27T21:27:16+08:00",
+   "message": "fix: 旧存档载入时回填完整账单拆分字段",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nab55944a6675e3bc5bc10f49c925828a8e4f25fe"
+  },
+  {
+   "sha": "\n39f9083dd670ad07e71617e178630aeda7ba7c64",
+   "date": "2026-12-27T20:44:08+08:00",
+   "message": "test: 补充关闭完整账单后恢复对局的断言",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n39f9083dd670ad07e71617e178630aeda7ba7c64"
+  },
+  {
+   "sha": "\n7d6e493ab1d1fe3f6db8bdef0f411e676ed716a4",
+   "date": "2026-12-27T20:09:11+08:00",
+   "message": "feat: 财政新增完整账单明细（网页弹窗与小游戏面板）",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n7d6e493ab1d1fe3f6db8bdef0f411e676ed716a4"
+  },
+  {
+   "sha": "\ne52f03a04bce96fa065d7a84f1daae39fefe6db0",
+   "date": "2026-12-27T20:00:10+08:00",
+   "message": "chore: 刷新游戏静态资源缓存版本号",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\ne52f03a04bce96fa065d7a84f1daae39fefe6db0"
+  },
+  {
+   "sha": "\n1e86525fc1980792b7c77cd96d56fedf250e1cb5",
+   "date": "2026-12-27T19:59:38+08:00",
+   "message": "fix: 旧单矿种矿井存档载入时按新规则重抽多矿种",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n1e86525fc1980792b7c77cd96d56fedf250e1cb5"
+  },
+  {
+   "sha": "\nf0ffa7b8d55838b559425966a9481e42d009bb40",
+   "date": "2026-12-27T18:37:32+08:00",
+   "message": "feat: 矿井七种矿脉改为各自独立全随机",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nf0ffa7b8d55838b559425966a9481e42d009bb40"
+  },
+  {
+   "sha": "\n6a58a6064789774f6a1b20ae0be277e970c2334b",
+   "date": "2026-12-27T18:27:25+08:00",
+   "message": "feat: 矿井详情区分剩余与已枯竭矿种",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n6a58a6064789774f6a1b20ae0be277e970c2334b"
+  },
+  {
+   "sha": "\nafaedd679406e117ed7800eef6e514f12cb8ca3a",
+   "date": "2026-12-27T18:26:08+08:00",
+   "message": "feat: 单座矿井改为 1～3 种矿脉共生并同时开采",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nafaedd679406e117ed7800eef6e514f12cb8ca3a"
+  },
+  {
+   "sha": "\n01783965d354b6cfdc71b710b3a532e306c5105d",
+   "date": "2026-12-27T18:13:41+08:00",
+   "message": "feat: 新增矿井、分类工厂、旅游区、市政贷款，种子支持任意 32 字符并放大世界",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n01783965d354b6cfdc71b710b3a532e306c5105d"
+  },
+  {
+   "sha": "\naca1c0aba80d7616407f2c1181ace65e69cf77a5",
+   "date": "2026-12-27T17:09:07+08:00",
+   "message": "fix(web): 开始界面副标题改为直接建造说法，去掉已取消的划区",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\naca1c0aba80d7616407f2c1181ace65e69cf77a5"
+  },
+  {
+   "sha": "\n4a96e40406cce689b60a0fceca9692aee56704ff",
+   "date": "2026-12-27T15:05:59+08:00",
+   "message": "test(dev): 补齐预览壳点击开局冒烟",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n4a96e40406cce689b60a0fceca9692aee56704ff"
+  },
+  {
+   "sha": "\nd3e6139d60494cf059577e47948b9757e5690657",
+   "date": "2026-12-27T12:05:47+08:00",
+   "message": "chore(dev): 新增小游戏浏览器预览壳",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nd3e6139d60494cf059577e47948b9757e5690657"
+  },
+  {
+   "sha": "\nf740cace22a504a3b5987a38fdfd4253684a8c78",
+   "date": "2026-12-27T09:07:25+08:00",
+   "message": "build(web): 同步双壳转义加固",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\nf740cace22a504a3b5987a38fdfd4253684a8c78"
+  },
+  {
+   "sha": "\n82c749616cc2b1a1a6722c429e37979292d06b12",
+   "date": "2026-12-27T09:04:50+08:00",
+   "message": "fix(web): 补充转义 HTML 单引号",
+   "body": "让 CM.esc 同时转义单引号，覆盖单引号属性拼接等上下文；更新纯函数回归断言。",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n82c749616cc2b1a1a6722c429e37979292d06b12"
+  },
+  {
+   "sha": "\n5670376d6f61e5ef804be734b915297fe436cfd6",
+   "date": "2026-12-27T06:02:40+08:00",
+   "message": "test(web): 守护首页完整引用运行时脚本",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n5670376d6f61e5ef804be734b915297fe436cfd6"
+  },
+  {
+   "sha": "\n99eb31cf91debbe27ea5818fa9657fe2bf9e1d97",
+   "date": "2026-12-27T03:04:16+08:00",
+   "message": "test(web): 扩展纯本地守护覆盖小程序壳",
+   "body": "",
+   "url": "https://github.com/WinbowJi/city-mayor/commit/\n99eb31cf91debbe27ea5818fa9657fe2bf9e1d97"
+  }
+ ]
+}
