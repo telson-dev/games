@@ -115,6 +115,8 @@
           escapeHtml(L('继续游玩 →', '繼續遊玩 →', 'Continue →')) + '</a>' +
           '<button type="button" class="linkbtn" data-crename="' + escapeHtml(s.id) + '">' +
           escapeHtml(L('重命名', '重新命名', 'Rename')) + '</button>' +
+          '<button type="button" class="linkbtn" data-cdel="' + escapeHtml(s.id) + '">' +
+          escapeHtml(L('删除', '刪除', 'Delete')) + '</button>' +
           '</div>';
       }).join('');
       body.innerHTML = head + rows;
@@ -132,6 +134,19 @@
           refresh();
         }).catch(function (e) {
           say(L('重命名失败：', '重新命名失敗：', 'Rename failed: ') + e.message, 'err');
+        });
+      });
+    });
+    body.querySelectorAll('[data-cdel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-cdel');
+        var cur = ((saves.find(function (x) { return x.id === id; }) || {}).name) || slotLabel({ id: id, name: '' });
+        if (!window.confirm(L('确定删除云端存档「' + cur + '」？此操作不可恢复。', '確定刪除雲端存檔「' + cur + '」？此操作不可恢復。', 'Delete cloud save "' + cur + '"? This cannot be undone.'))) return;
+        MCCloud.del(id).then(function () {
+          say(L('已删除云端存档', '已刪除雲端存檔', 'Cloud save deleted'), 'ok');
+          refresh();
+        }).catch(function (e) {
+          say(L('删除失败：', '刪除失敗：', 'Delete failed: ') + e.message, 'err');
         });
       });
     });
